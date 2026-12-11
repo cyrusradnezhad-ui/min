@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ctitle%3Eqr-code%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b0b0b%22%20stroke-linecap%3D%22round%22%3E%3Crect%20width%3D%225%22%20height%3D%225%22%20x%3D%225%22%20y%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20rx%3D%221.5%22%2F%3E%3Crect%20width%3D%225%22%20height%3D%225%22%20x%3D%2214%22%20y%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20rx%3D%221.5%22%2F%3E%3Crect%20width%3D%225%22%20height%3D%225%22%20x%3D%225%22%20y%3D%2214%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20rx%3D%221.5%22%2F%3E%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M14.51%2014.5h-.01m4.01%200h-.01m-3.99%204h-.01m4.01%200h-.01%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style id="appcss" media="not all">
+:root{
+  --bg:#f4f4f4;
+  --panel:#ffffff;
+  --ink:#0b0b0b;
+  --muted:#6e6e6e;
+  --line:#e4e4e4;
+  --line-2:#d2d2d2;
+  --accent:#0b0b0b;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 10px 30px -18px rgba(0,0,0,.45);
+  --ease:cubic-bezier(.4,.2,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-size:14px;background:var(--bg);color:var(--ink);
+  font-family:"Vazirmatn",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background-image:
+    radial-gradient(900px 620px at 50% -25%, #ffffff 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#f7f7f7,#eeeeee);
+  background-attachment:fixed;
+}
+::selection{background:rgba(0,0,0,.14)}
+
+button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;will-change:transform}
+.orb-1{
+  width:56vmax;height:56vmax;left:-18vmax;top:-22vmax;
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.075), rgba(0,0,0,.022) 46%, transparent 68%);
+  animation:float-a 30s var(--ease) infinite alternate;
+}
+.orb-2{
+  width:46vmax;height:46vmax;right:-16vmax;top:-18vmax;
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.055), rgba(0,0,0,.016) 46%, transparent 68%);
+  animation:float-b 36s var(--ease) infinite alternate;
+}
+.orb-3{
+  width:52vmax;height:52vmax;right:-14vmax;bottom:-26vmax;
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.045), rgba(0,0,0,.014) 46%, transparent 68%);
+  animation:float-c 32s var(--ease) infinite alternate;
+}
+.orb-4{
+  width:40vmax;height:40vmax;left:-12vmax;bottom:-18vmax;
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.035), rgba(0,0,0,.010) 46%, transparent 68%);
+  animation:float-d 40s var(--ease) infinite alternate;
+}
+@keyframes float-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+@keyframes float-b{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-5vmax,6vmax,0) scale(.94)}}
+@keyframes float-c{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-7vmax,-5vmax,0) scale(1.1)}}
+@keyframes float-d{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.14)}}
+
+.grid{
+  position:absolute;inset:-80px;
+  background-image:
+    linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 0%, #000 8%, transparent 74%);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 0%, #000 8%, transparent 74%);
+  animation:grid-drift 26s linear infinite;
+}
+@keyframes grid-drift{to{transform:translate3d(0,48px,0)}}
+
+.noise{
+  position:absolute;inset:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+
+.topbar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:11px 16px;
+  padding-top:calc(11px + env(safe-area-inset-top));
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(1.1);
+  backdrop-filter:blur(20px) saturate(1.1);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:6;
+}
+.brand{
+  display:flex;align-items:center;gap:9px;margin-left:auto;padding-left:12px;
+  font-weight:600;font-size:.92rem;letter-spacing:-.01em;color:var(--ink);
+}
+.brand .word{color:var(--ink)}
+
+.publish-wrap{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+
+.publish-status{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.publish-status[hidden]{display:none !important}
+.publish-status-bar{
+  width:70px;height:6px;background:#e4e4e4;border-radius:999px;overflow:hidden;flex:0 0 auto;
+}
+.publish-status-fill{
+  height:100%;width:0%;background:#0b0b0b;border-radius:999px;
+  transition:width .2s var(--ease);
+}
+.publish-status-text{min-width:0;text-align:left}
+.publish-status.is-error .publish-status-fill{background:#b91c1c}
+.publish-status.is-error .publish-status-text{color:#b91c1c}
+.publish-status.is-success .publish-status-fill{background:#15803d}
+.publish-status.is-success .publish-status-text{color:#15803d}
+
+.lbl-short{display:none}
+
+.mobile-tabs{display:none}
+
+.workspace{display:grid;grid-template-columns:400px minmax(0,1fr);flex:1;min-height:0}
+.pane-editor{
+  overflow-y:auto;
+  background:rgba(250,250,250,.78);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-left:1px solid var(--line);
+  padding:16px;
+  counter-reset:sec;
+}
+.pane-editor::-webkit-scrollbar{width:12px}
+.pane-editor::-webkit-scrollbar-track{background:transparent}
+.pane-editor::-webkit-scrollbar-thumb{
+  background:rgba(0,0,0,.16);border-radius:8px;
+  border:3px solid transparent;background-clip:padding-box;
+}
+.pane-editor::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.3);background-clip:padding-box}
+.pane-preview{
+  overflow:hidden;background:transparent;padding:18px;display:flex;min-height:0;
+}
+.preview-shell{
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;background:#fff;
+  border:1px solid var(--line);
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.05),
+    0 24px 50px -30px rgba(0,0,0,.45);
+}
+.preview-bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:10px 12px;
+  background:#fafafa;
+  border-bottom:1px solid var(--line);
+}
+.lights{display:flex;gap:5px;flex:0 0 auto}
+.lights i{display:block;width:8px;height:8px;border-radius:50%;background:#dedede}
+.lights i:nth-child(1){background:#e0e0e0}
+.lights i:nth-child(2){background:#c9c9c9}
+.lights i:nth-child(3){background:#0b0b0b}
+.live{
+  flex:0 0 auto;margin-right:auto;display:inline-flex;align-items:center;gap:5px;
+  font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#0b0b0b;
+}
+.live::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:#0b0b0b;
+  animation:live-dot 2.2s infinite;
+}
+@keyframes live-dot{
+  0%{box-shadow:0 0 0 0 rgba(0,0,0,.35)}
+  70%{box-shadow:0 0 0 7px rgba(0,0,0,0)}
+  100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+}
+#preview{flex:1;width:100%;height:100%;min-height:0;border:0;display:block;background:#fafafa}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:.77rem;font-weight:500;line-height:1.2;
+  padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s var(--ease),border-color .18s var(--ease),
+             color .18s var(--ease),transform .08s var(--ease);
+}
+.btn:hover{background:#f2f2f2;border-color:var(--line-2)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:default}
+
+.btn-primary{
+  background:#fff;border-color:var(--line-2);color:var(--ink);
+}
+.btn-primary:hover{background:#f2f2f2;border-color:var(--line-2);color:var(--ink)}
+.btn-primary:active{background:#dcdcdc;border-color:var(--line-2);color:var(--ink)}
+
+.btn-sm{font-size:.73rem;padding:6px 12px}
+.btn-block{
+  width:100%;border-style:dashed;color:var(--muted);margin-top:2px;background:#fff;
+}
+.btn-block:hover{
+  color:var(--ink);border-style:solid;border-color:#0b0b0b;background:#fff;
+}
+.btn-icon{
+  padding:5px 9px;font-size:.74rem;line-height:1;color:var(--muted);
+  border-radius:999px;flex:0 0 auto;background:transparent;border-color:transparent;
+}
+.btn-icon:hover{color:var(--ink);background:#f0f0f0;border-color:var(--line)}
+
+.card{
+  position:relative;
+  background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:12px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .28s var(--ease),border-color .28s var(--ease);
+}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--line-2)}
+
+.card-head{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.card-head>input{
+  flex:1;min-width:0;font-weight:600;background:transparent;
+  border-color:transparent;box-shadow:none;padding:6px 13px;
+}
+.card-head>input:hover{border-color:var(--line);background:#f7f7f7}
+.card-title{
+  font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.editor-head{
+  display:flex;align-items:center;gap:10px;
+  margin:22px 0 12px;padding-right:2px;
+}
+.editor-head::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(270deg,var(--line),transparent);
+}
+
+.editor-head ~ .card{counter-increment:sec}
+.editor-head ~ .card .card-head::before{
+  content:counter(sec,decimal-leading-zero);
+  flex:0 0 auto;line-height:1;padding:5px 9px;border-radius:999px;
+  font-size:.6rem;font-weight:800;letter-spacing:.04em;color:#fff;
+  background:#0b0b0b;
+}
+
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.lbl{
+  display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px;padding-right:6px;
+}
+input[type=text],textarea,select{
+  width:100%;font:inherit;font-size:.84rem;color:inherit;
+  background:#f7f7f7;border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;outline:none;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease);
+}
+input[type=text]:hover,textarea:hover{border-color:var(--line-2)}
+input[type=text]:focus,textarea:focus,select:focus{
+  border-color:#0b0b0b;background:#fff;
+  box-shadow:0 0 0 3px rgba(0,0,0,.09);
+}
+textarea{resize:vertical;min-height:46px;line-height:1.5;padding:9px 18px}
+
+.range{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:22px;background:transparent;cursor:pointer;margin:0;
+}
+.range::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:#e4e4e4}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:16px;height:16px;margin-top:-5.5px;border-radius:50%;
+  background:#0b0b0b;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+.range::-moz-range-track{height:5px;border-radius:999px;background:#e4e4e4}
+.range::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;background:#0b0b0b;border:2px solid #fff;
+}
+.range:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px;border-radius:999px}
+
+.seg{display:flex;gap:3px;background:#f1f1f1;padding:3px;border-radius:999px}
+.seg-btn{
+  flex:1 1 0;min-width:0;padding:6px 8px;border-radius:999px;border:0;
+  background:transparent;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s var(--ease),color .16s var(--ease);
+}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.active{background:#0b0b0b;color:#fff}
+.seg-btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+.logo-row{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap}
+.logo-thumb{
+  width:48px;height:48px;flex:0 0 auto;object-fit:contain;padding:5px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  background-image:
+    linear-gradient(45deg,#efefef 25%,transparent 25%,transparent 75%,#efefef 75%),
+    linear-gradient(45deg,#efefef 25%,transparent 25%,transparent 75%,#efefef 75%);
+  background-size:12px 12px;
+  background-position:0 0,6px 6px;
+}
+.logo-ph{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  width:48px;height:48px;flex:0 0 auto;border-radius:999px;
+  border:1px dashed var(--line-2);color:var(--muted);
+  font-size:.5rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  line-height:1.2;
+}
+
+.logo-upload{
+  flex:1 1 auto;min-width:0;height:48px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:0 15px;border-radius:999px;
+  border:1px dashed var(--line-2);background:#fff;color:var(--muted);
+  font:inherit;font-size:.75rem;font-weight:600;letter-spacing:.01em;
+  cursor:pointer;white-space:nowrap;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .18s var(--ease),background .18s var(--ease),
+             color .18s var(--ease),transform .08s var(--ease);
+}
+.logo-upload .logo-plus{
+  font-size:1.05rem;font-weight:400;line-height:1;transform:translateY(-1px);
+}
+.logo-upload:hover{
+  border-style:solid;border-color:#0b0b0b;background:#fafafa;color:var(--ink);
+}
+.logo-upload:active{transform:scale(.99)}
+.logo-upload:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+.logo-clear{
+  flex:0 0 auto;width:48px;height:48px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);
+  font:inherit;font-size:.78rem;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
+}
+.logo-clear:hover{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+.logo-clear:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+.hint{margin:8px 0 0;font-size:.69rem;color:var(--muted);line-height:1.5;padding-right:6px}
+
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row>input,.row>textarea{flex:1;min-width:0}
+.row>.field{flex:1;min-width:0}
+.row>.btn{flex:0 0 auto}
+.row>input.price-input{flex:0 0 78px;text-align:center;font-variant-numeric:tabular-nums}
+
+.item-card{
+  position:relative;
+  background:#fafafa;
+  border:1px solid var(--line);border-radius:14px;
+  padding:10px 15px 10px 10px;margin-bottom:9px;
+  transition:background .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+}
+.item-card:hover{
+  background:#fff;border-color:var(--line-2);
+  box-shadow:0 10px 24px -20px rgba(0,0,0,.9);
+}
+.item-card::before{
+  content:'';position:absolute;right:5px;top:10px;bottom:10px;width:3px;border-radius:999px;
+  background:#0b0b0b;
+  opacity:0;transform:scaleY(.3);transform-origin:center;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.item-card:hover::before,.item-card:focus-within::before{opacity:1;transform:scaleY(1)}
+.item-card textarea{min-height:44px;background:#fff}
+.item-card input[type=text]{background:#fff}
+.item-card .row+.row{margin-top:6px}
+
+.item-tools{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.item-tools .spacer{flex:1 1 auto;min-width:0}
+.thumb-btn{
+  width:42px;height:42px;flex:0 0 auto;padding:0;border-radius:999px;overflow:hidden;
+  border:1px dashed var(--line-2);background:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .18s var(--ease),background .18s var(--ease),transform .08s var(--ease);
+}
+.thumb-btn .thumb-plus{font-size:1.15rem;font-weight:400;line-height:1;transform:translateY(-1px)}
+.thumb-btn:hover{border-color:#0b0b0b;color:var(--ink);background:#fafafa;border-style:solid}
+.thumb-btn:active{transform:scale(.96)}
+.thumb-btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+.thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-btn.has-img{border-style:solid;border-color:var(--line-2)}
+
+.item-card.is-unavailable{background:#f2f2f2;border-style:dashed;border-color:var(--line-2)}
+.item-card.is-unavailable .row>input,
+.item-card.is-unavailable textarea,
+.item-card.is-unavailable .thumb-btn{opacity:.5}
+.avail-toggle{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  height:42px;
+  padding:0 9px 0 12px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  font-size:.7rem;font-weight:600;letter-spacing:.01em;color:var(--muted);
+  cursor:pointer;user-select:none;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
+}
+.avail-toggle:hover{color:var(--ink);border-color:var(--line-2);background:#f7f7f7}
+.avail-toggle input{
+  -webkit-appearance:none;appearance:none;
+  width:15px;height:15px;margin:0;flex:0 0 auto;position:relative;
+  border:1.5px solid var(--line-2);border-radius:50%;background:#fff;
+  cursor:pointer;
+  transition:background .16s var(--ease),border-color .16s var(--ease);
+}
+.avail-toggle input:hover{border-color:#0b0b0b}
+.avail-toggle input:checked{background:#0b0b0b;border-color:#0b0b0b}
+.avail-toggle input:checked::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6'/%3E%3C/svg%3E") center/11px 11px no-repeat;
+}
+.avail-toggle input:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+/* ---------- کد QR ---------- */
+.qr-card .qr-container{
+  display:flex;justify-content:center;align-items:center;
+  padding:12px 0 6px;
+}
+.qr-card canvas{
+  display:block;
+  width:100%;
+  max-width:240px;
+  height:auto;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  transition:transform .16s var(--ease),box-shadow .16s var(--ease);
+}
+.qr-card canvas:hover{
+  transform:scale(1.02);
+  box-shadow:0 10px 28px -14px rgba(0,0,0,.4);
+}
+.qr-card .qr-error{
+  margin:0;padding:14px;text-align:center;
+  color:#b91c1c;font-size:.78rem;line-height:1.6;
+}
+.qr-card .qr-url{
+  margin:2px 0 0;padding:0 6px;
+  font-size:.7rem;color:var(--muted);
+  text-align:center;
+  word-break:break-all;
+  direction:ltr;
+}
+
+/* ---------- Modals (setup / unlock) ---------- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  background:rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  animation:modal-fade .2s var(--ease);
+}
+.modal-overlay[hidden]{display:none !important}
+@keyframes modal-fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:440px;
+  max-height:calc(100vh - 32px);
+  overflow-y:auto;
+  background:#fff;border-radius:20px;
+  padding:24px;
+  box-shadow:0 24px 70px -30px rgba(0,0,0,.8);
+  animation:modal-pop .24s var(--ease);
+}
+@keyframes modal-pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal h2{
+  margin:0 0 6px;
+  font-size:1.05rem;font-weight:700;letter-spacing:-.01em;
+}
+.modal .modal-sub{
+  margin:0 0 16px;
+  font-size:.76rem;color:var(--muted);line-height:1.7;
+}
+.modal label{
+  display:block;
+  margin-bottom:11px;
+  font-size:.68rem;font-weight:700;letter-spacing:.06em;
+  color:var(--muted);
+}
+.modal label input{
+  display:block;width:100%;margin-top:5px;
+  padding:10px 15px;
+  font:inherit;font-size:.85rem;font-weight:400;letter-spacing:0;
+  color:var(--ink);
+  background:#f7f7f7;
+  border:1px solid var(--line);
+  border-radius:999px;
+  outline:none;
+  -webkit-text-security:disc;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease);
+}
+.modal label input[type=text],
+.modal label input[type=email]{
+  -webkit-text-security:none;
+}
+.modal label input:hover{border-color:var(--line-2)}
+.modal label input:focus{
+  border-color:#0b0b0b;background:#fff;
+  box-shadow:0 0 0 3px rgba(0,0,0,.09);
+}
+.modal .modal-actions{margin-top:6px}
+.modal button[type=submit]{
+  width:100%;
+  padding:11px;
+  font:inherit;font-size:.85rem;font-weight:600;
+  color:#fff;background:#0b0b0b;
+  border:0;border-radius:999px;
+  cursor:pointer;
+  transition:background .18s var(--ease),transform .08s var(--ease);
+}
+.modal button[type=submit]:hover{background:#2b2b2b}
+.modal button[type=submit]:active{transform:scale(.985)}
+.modal button[type=submit][disabled]{opacity:.55;cursor:default}
+.modal-error{
+  margin:6px 0 8px;
+  min-height:1em;
+  font-size:.74rem;
+  color:#b91c1c;
+  line-height:1.5;
+}
+.modal-hint{
+  margin:0 0 4px;
+  font-size:.68rem;color:var(--muted);line-height:1.6;
+}
+
+@media (max-width:920px){
+  body{overflow:hidden}
+  #app{height:100vh;height:100dvh;overflow:hidden}
+
+  .workspace{
+    flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  }
+
+  .mobile-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    padding:9px 12px;
+    background:rgba(255,255,255,.86);
+    -webkit-backdrop-filter:blur(20px) saturate(1.1);
+    backdrop-filter:blur(20px) saturate(1.1);
+    border-bottom:1px solid var(--line);
+    flex:0 0 auto;z-index:5;
+  }
+  .mobile-tabs button{
+    font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.01em;
+    padding:8px 12px;border-radius:999px;
+    border:1px solid transparent;background:#f1f1f1;color:var(--muted);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .18s var(--ease),color .18s var(--ease);
+  }
+  .mobile-tabs button:focus:not(:focus-visible){outline:none}
+  .mobile-tabs button.active{background:#0b0b0b;color:#fff}
+
+  .workspace[data-view="edit"] .pane-preview{display:none}
+  .workspace[data-view="preview"] .pane-editor{display:none}
+
+  .pane-editor{
+    flex:1;min-height:0;overflow-y:auto;
+    border-left:0;border-bottom:0;
+    padding:14px 12px calc(24px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling:touch;
+  }
+  .pane-preview{
+    flex:1;min-height:0;height:auto;
+    padding:12px;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+  .preview-shell{border-radius:14px}
+  #preview{flex:1;height:100%;min-height:0}
+}
+
+@media (max-width:640px){
+  .topbar{
+    padding:9px 12px;
+    padding-top:calc(9px + env(safe-area-inset-top));
+    gap:6px;flex-wrap:nowrap;
+  }
+  .brand{width:auto;margin-left:auto;padding-left:4px;font-size:.86rem;gap:7px}
+  .topbar .btn{flex:0 0 auto;font-size:.7rem;padding:7px 12px;border-radius:999px}
+  .publish-status{font-size:.66rem;gap:6px}
+  .publish-status-bar{width:48px}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+
+  .card{padding:14px;border-radius:14px;margin-bottom:10px}
+  .card:hover{box-shadow:var(--shadow-sm)}
+  .editor-head{margin:18px 0 10px}
+  .row>input.price-input{flex:0 0 66px}
+
+  .btn-icon{padding:7px 11px;font-size:.8rem;border-radius:999px}
+  .thumb-btn{width:44px;height:44px}
+
+  input[type=text],textarea,select{font-size:16px}
+  .btn{font-size:.8rem}
+  .item-card{padding:10px 14px 10px 10px}
+
+  .logo-upload{font-size:.74rem;padding:0 12px}
+  .logo-clear{width:44px;height:48px}
+
+  .avail-toggle{font-size:.68rem;height:44px;padding:0 8px 0 10px}
+
+  .modal{padding:20px;border-radius:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.EMBEDDED_DATA={"restaurant":{"name":"","tagline":"","currency":"","logo":"","footer":""},"theme":{"accent":"#0b0b0b","name":"","font":"","vars":{},"css":""},"background":{"image":"","opacity":0.25,"anim":"none","ratio":1,"tile":480},"sections":[]};window.EMBEDDED_CREDS="{\"v\":1,\"iter\":200000,\"salt\":\"wwOjgqVpa7l7wJmlLJNVKg==\",\"iv\":\"DRhSd3xJvNP2ugfw\",\"ct\":\"XlMz8NngTqjuDEd3zknWG7UCYgKtq8Agkt+Xm3G3rL79cxVuq9SYZD2ocumE3DRZmBfZxWj50K5Sc+NYmeXEFXYkti6dJ7cVdvxlHMgunEcze1W/emwpRTUqz2ZzJHT7vQaHcmN6Skad6+fbvVFT6RF7xfVP4+qTQZIqeQwh0/D2KIXtSvbZPayUQ+JBGtd40g==\"}";window.EMBEDDED_STAMP=1796961228297;</script>
+<script id="appjs">
+(function(){
+  'use strict';
+
+  /* =========================================================
+     داده‌ها / راه‌اندازی اولیه
+     ========================================================= */
+  const DEFAULT_DATA = {
+    restaurant: {
+      name: '',
+      tagline: '',
+      currency: '',
+      logo: '',
+      footer: ''
+    },
+    theme: {
+      accent: '#0b0b0b',
+      name: '',
+      font: '',
+      vars: {},
+      css: ''
+    },
+    background: {
+      image: '',
+      opacity: 0.25,
+      anim: 'none',
+      ratio: 1,
+      tile: 480
+    },
+    sections: []
+  };
+
+  /* =========================================================
+     شیوه‌نامهٔ منوی منتشرشده (و پیش‌نمایش زنده)
+     ========================================================= */
+  const MENU_CSS = `
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+
+:root{
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --accent:#0b0b0b;
+
+  --page-bg:#fafafa;
+  --page-bg-image:radial-gradient(900px 520px at 50% -14%, #ffffff, transparent 72%);
+  --ink:#0b0b0b;
+  --muted:#737373;
+  --line:#ededed;
+
+  --menu-max:640px;
+  --menu-pad:48px 22px 96px;
+  --radius:12px;
+  --item-img-size:74px;
+
+  --pill-bg:#fff;
+  --pill-fg:#0b0b0b;
+  --pill-border:#e2e2e2;
+  --pill-active-bg:#0b0b0b;
+  --pill-active-fg:#fff;
+  --pill-radius:999px;
+
+  --add-size:34px;
+  --add-bg:#fff;
+  --add-fg:#0b0b0b;
+  --add-border:#e2e2e2;
+  --add-hover-bg:#0b0b0b;
+  --add-hover-fg:#fff;
+
+  --cart-bar-bg:#0b0b0b;
+  --cart-bar-fg:#fff;
+  --cart-bar-bottom:16px;
+  --cart-bar-left:0;
+  --cart-bar-right:0;
+  --cart-badge-bg:#fff;
+  --cart-badge-fg:#0b0b0b;
+
+  --cart-panel-bg:#fff;
+  --cart-panel-fg:#0b0b0b;
+  --cart-panel-radius:22px;
+  --cart-panel-max:620px;
+  --cart-line:#f0f0f0;
+  --cart-btn-bg:#fff;
+  --cart-btn-fg:#0b0b0b;
+  --cart-btn-border:#e6e6e6;
+}
+
+body{
+  margin:0;color:var(--ink);line-height:1.55;
+  max-width:100%;overflow-x:clip;
+  background:var(--page-bg);
+  background-image:var(--page-bg-image);
+  background-attachment:fixed;
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.menu-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-repeat:repeat;
+  background-position:0 0;
+}
+
+.menu{position:relative;z-index:1;width:100%;max-width:var(--menu-max);margin:0 auto;
+  padding:var(--menu-pad);}
+
+.menu-header{
+  position:relative;
+  display:flex;align-items:center;gap:20px;
+  margin:0 0 44px;padding-top:6px;
+  text-align:right;
+}
+.menu-header::before{
+  content:'';position:absolute;left:50%;top:-80px;
+  width:min(520px,100%);height:240px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.13), transparent 70%);
+  opacity:.45;pointer-events:none;
+  animation:menu-glow 12s ease-in-out infinite alternate;
+}
+@keyframes menu-glow{
+  from{opacity:.32;transform:translateX(-50%) scale(.9)}
+  to{opacity:.62;transform:translateX(-50%) scale(1.08)}
+}
+.menu-header>*{position:relative;z-index:1}
+
+.menu-logo{
+  flex:0 0 auto;
+  display:block;margin:0;
+  width:auto;height:auto;
+  max-width:150px;max-height:96px;
+  object-fit:contain;
+  background:transparent;border:0;
+}
+
+.menu-head-text{flex:1;min-width:0;text-align:right}
+
+.menu-header h1{margin:0;font-size:clamp(1.6rem,6vw,2.35rem);font-weight:600;letter-spacing:-.035em;line-height:1.12}
+.tagline{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+
+.menu-nav{
+  position:sticky;top:0;z-index:20;
+  margin:0 -22px 30px;
+  padding:10px 22px;
+  background:transparent;
+  border-bottom:0;
+}
+.menu-nav-track{
+  display:flex;align-items:center;gap:8px;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 0;
+}
+.menu-nav-track::-webkit-scrollbar{display:none}
+.menu-pill{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:var(--pill-radius);
+  border:1px solid var(--pill-border);background:var(--pill-bg);color:var(--pill-fg);
+  font:inherit;font-size:.76rem;font-weight:600;letter-spacing:.01em;
+  line-height:1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,
+             transform .12s ease,box-shadow .18s ease;
+}
+.menu-pill:hover{filter:brightness(.96)}
+.menu-pill:active{transform:scale(.96)}
+.menu-pill:focus-visible{outline:2px solid #0b0b0b;outline-offset:2px}
+.menu-pill.is-active{
+  background:var(--pill-active-bg);border-color:var(--pill-active-bg);color:var(--pill-active-fg);
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.85);
+}
+
+.menu-section{margin:0 0 36px}
+.menu-section h2{
+  display:flex;align-items:center;gap:9px;
+  margin:0 0 6px;font-size:.68rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink);
+}
+.menu-section h2::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(270deg, rgba(0,0,0,.20), transparent);
+}
+
+.menu.is-filtered .menu-section{display:none}
+.menu.is-filtered .menu-section.is-active{display:block}
+
+.items{list-style:none;margin:0;padding:0}
+.item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 10px;margin:0 -10px;border-radius:var(--radius);
+  border-bottom:1px solid var(--line);
+  transition:background .2s ease;
+  will-change:opacity;
+}
+.item:hover{background:rgba(0,0,0,.022)}
+.item:last-child{border-bottom:0}
+.item-main{flex:1;min-width:0}
+.item-img{
+  width:var(--item-img-size);height:var(--item-img-size);
+  flex:0 0 auto;object-fit:cover;border-radius:var(--radius);
+  max-width:100%;
+  background:#f4f4f4;border:1px solid var(--line);
+  box-shadow:0 8px 18px -14px rgba(0,0,0,.55);
+}
+.item-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.item-name{
+  font-weight:600;font-size:1rem;letter-spacing:-.01em;
+  min-width:0;overflow-wrap:break-word;
+}
+.dots{flex:1;min-width:14px;border-bottom:1px dotted #d6d6d6;transform:translateY(-4px)}
+.item-price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item-desc{margin:6px 0 0;color:var(--muted);font-size:.85rem;line-height:1.55;max-width:56ch}
+
+.menu-footer{
+  margin:52px 0 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;
+  color:#9b9b9b;font-size:.75rem;line-height:1.8;white-space:pre-line;
+}
+
+.add-btn{
+  flex:0 0 auto;width:var(--add-size);height:var(--add-size);padding:0;border-radius:50%;
+  border:1px solid var(--add-border);background:var(--add-bg);color:var(--add-fg);
+  font:inherit;font-size:1.15rem;line-height:1;font-weight:400;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+.add-btn:hover{background:var(--add-hover-bg);border-color:var(--add-hover-bg);color:var(--add-hover-fg)}
+.add-btn:active{transform:scale(.92)}
+.add-btn.is-added{background:var(--add-hover-bg);border-color:var(--add-hover-bg);color:var(--add-hover-fg)}
+
+.cart-bar{
+  position:fixed;
+  left:var(--cart-bar-left);right:var(--cart-bar-right);
+  bottom:calc(var(--cart-bar-bottom) + env(safe-area-inset-bottom));
+  margin:0 auto;
+  width:max-content;max-width:calc(100% - 24px);
+  z-index:50;display:flex;align-items:center;gap:10px;
+  padding:9px 10px 9px 16px;border:0;border-radius:999px;
+  background:var(--cart-bar-bg);color:var(--cart-bar-fg);
+  font:inherit;font-size:.84rem;font-weight:600;
+  white-space:nowrap;
+  cursor:pointer;box-shadow:0 20px 44px -20px rgba(0,0,0,.8);
+  -webkit-tap-highlight-color:transparent;
+  opacity:0;pointer-events:none;
+  transform:translateY(160%);
+  transition:opacity .26s ease,transform .3s cubic-bezier(.4,.2,.2,1);
+}
+.cart-bar.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.cart-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;padding:0 7px;border-radius:999px;
+  background:var(--cart-badge-bg);color:var(--cart-badge-fg);
+  font-size:.72rem;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.cart-amount{font-variant-numeric:tabular-nums;opacity:.72;font-weight:600}
+
+.cart-sheet{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.4);opacity:0;pointer-events:none;
+  overflow:hidden;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  transition:opacity .24s ease;
+}
+.cart-sheet.open{opacity:1;pointer-events:auto}
+
+.cart-panel{
+  width:100%;max-width:var(--cart-panel-max);
+  max-height:84vh;
+  max-height:min(84dvh,720px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--cart-panel-bg);color:var(--cart-panel-fg);
+  border-radius:var(--cart-panel-radius) var(--cart-panel-radius) 0 0;
+  padding:16px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 70px -34px rgba(0,0,0,.75);
+  overscroll-behavior:contain;
+  transform:translateY(100%);
+  transition:transform .32s cubic-bezier(.4,.2,.2,1);
+}
+.cart-sheet.open .cart-panel{transform:translateY(0)}
+.cart-head{
+  flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 4px;
+}
+.cart-head h3{
+  margin:0;font-size:.66rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:#6e6e6e;
+}
+.cart-close{
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--cart-btn-border);background:var(--cart-btn-bg);color:var(--cart-btn-fg);
+  font:inherit;font-size:.78rem;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.cart-close:hover{filter:brightness(.95)}
+.cart-list{
+  flex:1 1 auto;min-height:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  list-style:none;margin:0;padding:0;
+}
+.cart-line{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--cart-line);
+}
+.cart-line:last-child{border-bottom:0}
+.cart-line-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cart-line-name{font-size:.92rem;font-weight:600;letter-spacing:-.01em}
+.cart-line-meta{font-size:.74rem;color:#8a8a8a;font-variant-numeric:tabular-nums}
+.cart-qty{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.cart-qty button{
+  width:28px;height:28px;padding:0;border-radius:50%;
+  border:1px solid var(--cart-btn-border);background:var(--cart-btn-bg);color:var(--cart-btn-fg);
+  font:inherit;font-size:.9rem;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.cart-qty button:hover{background:var(--cart-bar-bg);border-color:var(--cart-bar-bg);color:var(--cart-bar-fg)}
+.cart-qty-num{
+  min-width:24px;text-align:center;font-size:.85rem;font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.cart-line-total{
+  flex:0 0 auto;min-width:62px;text-align:left;
+  font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.cart-empty{
+  flex:0 0 auto;
+  margin:14px 0 4px;text-align:center;color:#9b9b9b;font-size:.84rem;
+}
+.cart-foot{
+  flex:0 0 auto;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--cart-line);
+}
+.cart-foot-lbl{
+  font-size:.66rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:#6e6e6e;
+}
+.cart-total{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+.cart-clear{
+  flex:0 0 auto;
+  width:100%;margin-top:12px;padding:11px;border-radius:999px;
+  border:1px solid var(--cart-btn-border);background:var(--cart-btn-bg);color:#6e6e6e;
+  font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.cart-clear:hover{background:var(--cart-bar-bg);border-color:var(--cart-bar-bg);color:var(--cart-bar-fg)}
+
+@media (max-width:420px){
+  .menu{padding:34px 16px 90px}
+  .menu-header{gap:14px;margin-bottom:34px}
+  .menu-logo{max-width:110px;max-height:72px}
+  .menu-nav{margin:0 -16px 24px;padding:9px 16px}
+  .menu-pill{padding:8px 14px;font-size:.73rem}
+  .item-name{font-size:.95rem}
+  .item-desc{font-size:.82rem}
+  .item{gap:10px}
+  .item-img{width:62px;height:62px;border-radius:10px}
+  .add-btn{width:32px;height:32px;font-size:1.05rem}
+  .cart-line{gap:9px}
+  .cart-line-total{min-width:54px;font-size:.82rem}
+  .cart-panel{padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+}
+@media print{
+  body{background:#fff;background-image:none}
+  .menu{padding:0}
+  .menu-header::before{display:none}
+  .menu-logo{max-width:130px;max-height:84px}
+  .item-img{box-shadow:none}
+  .menu-bg{display:none !important}
+  .menu-nav,.add-btn,.cart-bar,.cart-sheet{display:none !important}
+  .menu.is-filtered .menu-section{display:block !important}
+  .item{opacity:1 !important}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+`;
+
+  const MENU_JS = `
+(function(){
+  'use strict';
+
+  var cart = [];
+  var bar = null, sheet = null, listEl = null, totalEl = null,
+      emptyEl = null, countEl = null, amountEl = null;
+
+  var locked = false, prevOverflow = '';
+
+  var navEl = null;
+  var navLinks = [];
+
+  function cur(){ return window.__MENU_CURRENCY || ''; }
+
+  function fmt(v){
+    var parts = String(v).split('.');
+    parts[0] = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');
+    return parts.join('.');
+  }
+
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(s){
+    return String(s == null ? '' : s).replace(/[0-9]/g, function(d){
+      return FA.charAt(+d);
+    });
+  }
+
+  function money(n){
+    var v = Math.round(n * 100) / 100;
+    var s = fa(fmt(v.toFixed(2).replace(/\\.00$/, '')));
+    var c = cur();
+    if(!c) return s;
+    return c + ' ' + s;
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function toPrice(v){
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+  function count(){
+    var t = 0;
+    for(var i = 0; i < cart.length; i++) t += cart[i].qty;
+    return t;
+  }
+  function sum(){
+    var t = 0;
+    for(var i = 0; i < cart.length; i++) t += cart[i].qty * cart[i].price;
+    return t;
+  }
+
+  function lockScroll(on){
+    var el = document.documentElement;
+    if(on){
+      if(!locked){ prevOverflow = el.style.overflow; el.style.overflow = 'hidden'; locked = true; }
+    }else if(locked){
+      el.style.overflow = prevOverflow; locked = false;
+    }
+  }
+
+  var fadeRAF = 0;
+
+  function updateFade(){
+    fadeRAF = 0;
+    var nav = document.querySelector('.menu-nav');
+    var items = document.querySelectorAll('.item');
+    var i;
+
+    if(!nav){
+      for(i = 0; i < items.length; i++){
+        items[i].style.opacity = '';
+        items[i].style.pointerEvents = '';
+      }
+      return;
+    }
+
+    var navBottom = nav.getBoundingClientRect().bottom;
+
+    for(i = 0; i < items.length; i++){
+      var el = items[i];
+      var r = el.getBoundingClientRect();
+
+      if(!r.height){ el.style.opacity = ''; el.style.pointerEvents = ''; continue; }
+
+      if(r.bottom <= navBottom){
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+      }else if(r.top >= navBottom){
+        el.style.opacity = '';
+        el.style.pointerEvents = '';
+      }else{
+        var vis = (r.bottom - navBottom) / r.height;
+        if(vis < 0) vis = 0; else if(vis > 1) vis = 1;
+        el.style.opacity = String(Math.round(vis * 100) / 100);
+        el.style.pointerEvents = 'none';
+      }
+    }
+  }
+
+  function onScroll(){
+    if(!fadeRAF) fadeRAF = requestAnimationFrame(updateFade);
+  }
+
+  window.__menuFade = updateFade;
+
+  function navRefresh(){
+    navEl = document.querySelector('.menu-nav');
+    navLinks = [];
+    if(!navEl) return;
+
+    var btns = navEl.querySelectorAll('.menu-pill');
+    for(var i = 0; i < btns.length; i++) navLinks.push(btns[i]);
+  }
+
+  function navSetActive(btn){
+    if(!btn) return;
+    for(var i = 0; i < navLinks.length; i++){
+      var on = navLinks[i] === btn;
+      navLinks[i].classList.toggle('is-active', on);
+      if(on) navLinks[i].setAttribute('aria-current', 'true');
+      else navLinks[i].removeAttribute('aria-current');
+    }
+
+    var track = btn.parentNode;
+    if(!track || track.scrollWidth <= track.clientWidth + 2) return;
+
+    var tr = track.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    var delta = (br.left - tr.left) - (tr.width - br.width) / 2;
+    if(Math.abs(delta) < 2) return;
+
+    try{
+      track.scrollTo({ left: track.scrollLeft + delta, behavior: 'smooth' });
+    }catch(err){
+      track.scrollLeft = track.scrollLeft + delta;
+    }
+  }
+
+  function navGo(btn){
+    var id = btn.getAttribute('data-target');
+    if(!id) return;
+
+    var menu = document.querySelector('.menu');
+    if(!menu) return;
+
+    var secs = menu.querySelectorAll('.menu-section');
+    var active = null;
+
+    for(var i = 0; i < secs.length; i++){
+      var on = secs[i].id === id;
+      secs[i].classList.toggle('is-active', on);
+      if(on) active = secs[i];
+    }
+
+    navSetActive(btn);
+
+    if(!active){ updateFade(); return; }
+
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var top = active.getBoundingClientRect().top + y - 72;
+    if(top < 0) top = 0;
+
+    try{
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }catch(err){
+      window.scrollTo(0, top);
+    }
+    updateFade();
+  }
+
+  function build(){
+    if(bar && bar.parentNode) return;
+
+    bar = null;
+    sheet = null;
+
+    bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'cart-bar';
+    bar.setAttribute('aria-label', 'باز کردن سبد');
+    bar.innerHTML =
+      '<span class="cart-badge"><span class="cart-count">0</span></span>' +
+      '<span>مشاهدهٔ سفارش</span>' +
+      '<span class="cart-amount"></span>';
+    bar.addEventListener('click', openSheet);
+    document.body.appendChild(bar);
+
+    sheet = document.createElement('div');
+    sheet.className = 'cart-sheet';
+    sheet.innerHTML =
+      '<div class="cart-panel" role="dialog" aria-modal="true" aria-label="سفارش شما">' +
+        '<div class="cart-head">' +
+          '<h3>سفارش شما</h3>' +
+          '<button type="button" class="cart-close" aria-label="بستن سبد">✕</button>' +
+        '</div>' +
+        '<ul class="cart-list"></ul>' +
+        '<p class="cart-empty">سبد شما خالی است.</p>' +
+        '<div class="cart-foot">' +
+          '<span class="cart-foot-lbl">مجموع</span>' +
+          '<strong class="cart-total"></strong>' +
+        '</div>' +
+        '<button type="button" class="cart-clear">پاک کردن</button>' +
+      '</div>';
+    document.body.appendChild(sheet);
+
+    countEl  = bar.querySelector('.cart-count');
+    amountEl = bar.querySelector('.cart-amount');
+    listEl   = sheet.querySelector('.cart-list');
+    totalEl  = sheet.querySelector('.cart-total');
+    emptyEl  = sheet.querySelector('.cart-empty');
+
+    sheet.querySelector('.cart-close').addEventListener('click', closeSheet);
+    sheet.querySelector('.cart-clear').addEventListener('click', function(){
+      cart = [];
+      render();
+    });
+    sheet.addEventListener('click', function(e){
+      if(e.target === sheet) closeSheet();
+    });
+  }
+
+  function render(){
+    build();
+
+    var n = count();
+    bar.classList.toggle('show', n > 0);
+    countEl.textContent = String(n);
+    amountEl.textContent = n ? money(sum()) : '';
+
+    if(!cart.length){
+      listEl.innerHTML = '';
+      emptyEl.style.display = '';
+      totalEl.textContent = money(0);
+      navRefresh();
+      updateFade();
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+
+    var html = '';
+    for(var i = 0; i < cart.length; i++){
+      var l = cart[i];
+      var k = esc(l.key);
+      html +=
+        '<li class="cart-line">' +
+          '<div class="cart-line-info">' +
+            '<span class="cart-line-name">' + esc(l.name) + '</span>' +
+            '<span class="cart-line-meta">' + money(l.price) + ' هر عدد</span>' +
+          '</div>' +
+          '<div class="cart-qty">' +
+            '<button type="button" data-step="-1" data-key="' + k + '" aria-label="کاهش تعداد">−</button>' +
+            '<span class="cart-qty-num">' + l.qty + '</span>' +
+            '<button type="button" data-step="1" data-key="' + k + '" aria-label="افزایش تعداد">+</button>' +
+          '</div>' +
+          '<span class="cart-line-total">' + money(l.price * l.qty) + '</span>' +
+        '</li>';
+    }
+    listEl.innerHTML = html;
+    totalEl.textContent = money(sum());
+
+    navRefresh();
+    updateFade();
+  }
+
+  function openSheet(){
+    render();
+    if(sheet) sheet.classList.add('open');
+    lockScroll(true);
+  }
+  function closeSheet(){
+    if(sheet) sheet.classList.remove('open');
+    lockScroll(false);
+  }
+
+  function add(name, price, btn){
+    var key = name + '|' + price;
+    var found = null;
+    for(var i = 0; i < cart.length; i++){
+      if(cart[i].key === key){ found = cart[i]; break; }
+    }
+    if(found) found.qty++;
+    else cart.push({ key: key, name: name, price: price, qty: 1 });
+
+    render();
+
+    if(btn){
+      btn.classList.add('is-added');
+      setTimeout(function(){ btn.classList.remove('is-added'); }, 560);
+    }
+  }
+
+  function step(key, delta){
+    for(var i = 0; i < cart.length; i++){
+      if(cart[i].key === key){
+        cart[i].qty += delta;
+        if(cart[i].qty <= 0) cart.splice(i, 1);
+        break;
+      }
+    }
+    render();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+
+    var addBtn = t.closest('[data-add]');
+    if(addBtn){
+      add(
+        addBtn.getAttribute('data-name') || 'آیتم',
+        toPrice(addBtn.getAttribute('data-price')),
+        addBtn
+      );
+      return;
+    }
+
+    var stepBtn = t.closest('[data-step]');
+    if(stepBtn){
+      step(stepBtn.getAttribute('data-key'), parseInt(stepBtn.getAttribute('data-step'), 10) || 0);
+      return;
+    }
+
+    var pill = t.closest('.menu-pill');
+    if(pill){ navGo(pill); return; }
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+
+  window.__menuCartRefresh = function(){
+    bar = null;
+    sheet = null;
+    locked = false;
+    render();
+  };
+  window.__menuSetCurrency = function(c){
+    window.__MENU_CURRENCY = c || '';
+    render();
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ navRefresh(); updateFade(); });
+  }else{
+    navRefresh();
+    updateFade();
+  }
+})();
+`;
+
+  /* =========================================================
+     ابزارهای کمکی
+     ========================================================= */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  function formatPrice(p){
+    const s = String(p == null ? '' : p);
+    return s.replace(/-?\d[\d,]*(?:\.\d+)?/g, function(num){
+      const parts = num.replace(/,/g, '').split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    });
+  }
+
+  const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+  function toFaDigits(s){
+    return String(s == null ? '' : s).replace(/[0-9]/g, function(d){
+      return FA_DIGITS.charAt(+d);
+    });
+  }
+
+  function priceLabel(p, cur){
+    const s = toFaDigits(formatPrice(p));
+    if(!cur) return s;
+    return cur + ' ' + s;
+  }
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function slug(s){
+    return String(s || 'menu').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'menu';
+  }
+  function setByPath(obj, path, val){
+    const parts = path.split('.');
+    let cur = obj;
+    for(let i = 0; i < parts.length - 1; i++){ cur = cur[parts[i]]; }
+    cur[parts[parts.length - 1]] = val;
+  }
+  function moveInArray(arr, i, dir){
+    const j = i + dir;
+    if(j < 0 || j >= arr.length) return;
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+
+  /* =========================================================
+     QR Code encoder (versions 1-10, byte mode, EC level L)
+     ========================================================= */
+  const QR = (function(){
+    const EXP = new Uint8Array(512);
+    const LOG = new Uint8Array(256);
+    (function(){
+      let x = 1;
+      for(let i = 0; i < 255; i++){
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if(x & 0x100) x ^= 0x11d;
+      }
+      for(let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    })();
+
+    function gmul(a, b){
+      if(a === 0 || b === 0) return 0;
+      return EXP[LOG[a] + LOG[b]];
+    }
+
+    function rsGenPoly(n){
+      let g = [1];
+      for(let i = 0; i < n; i++){
+        const ng = new Array(g.length + 1).fill(0);
+        for(let j = 0; j < g.length; j++){
+          ng[j] ^= gmul(g[j], 1);
+          ng[j + 1] ^= gmul(g[j], EXP[i]);
+        }
+        g = ng;
+      }
+      return g;
+    }
+
+    function rsEncode(data, n){
+      const gen = rsGenPoly(n);
+      const res = new Array(data.length + n).fill(0);
+      for(let i = 0; i < data.length; i++) res[i] = data[i];
+      for(let i = 0; i < data.length; i++){
+        const c = res[i];
+        if(c !== 0){
+          for(let j = 0; j < gen.length; j++){
+            res[i + j] ^= gmul(gen[j], c);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    const VERSIONS = [
+      null,
+      [19, 7, [[1, 19]]],
+      [34, 10, [[1, 34]]],
+      [55, 15, [[1, 55]]],
+      [80, 20, [[1, 80]]],
+      [108, 26, [[1, 108]]],
+      [136, 18, [[2, 68]]],
+      [156, 20, [[2, 78]]],
+      [194, 24, [[2, 97]]],
+      [232, 30, [[2, 116]]],
+      [274, 18, [[2, 68], [2, 69]]]
+    ];
+
+    const ALIGN_POSITIONS = [
+      null,
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50]
+    ];
+
+    function encode(text){
+      const bytes = new TextEncoder().encode(text);
+      const len = bytes.length;
+
+      let version = -1;
+      for(let v = 1; v <= 10; v++){
+        const info = VERSIONS[v];
+        const dataBits = info[0] * 8;
+        const lenBits = v < 10 ? 8 : 16;
+        if(4 + lenBits + len * 8 <= dataBits){ version = v; break; }
+      }
+      if(version === -1) throw new Error('URL too long for QR');
+
+      const info = VERSIONS[version];
+      const totalDataCw = info[0];
+      const ecPerBlock = info[1];
+      const groups = info[2];
+
+      const bits = [];
+      function pushBits(val, count){
+        for(let i = count - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      }
+      pushBits(4, 4);
+      pushBits(len, version < 10 ? 8 : 16);
+      for(let i = 0; i < len; i++) pushBits(bytes[i], 8);
+
+      const capacityBits = totalDataCw * 8;
+      const term = Math.min(4, capacityBits - bits.length);
+      for(let i = 0; i < term; i++) bits.push(0);
+      while(bits.length % 8 !== 0) bits.push(0);
+      const padBytes = [0xEC, 0x11];
+      let pi = 0;
+      while(bits.length < capacityBits){
+        pushBits(padBytes[pi], 8);
+        pi ^= 1;
+      }
+
+      const dataCw = new Uint8Array(totalDataCw);
+      for(let i = 0; i < totalDataCw; i++){
+        let b = 0;
+        for(let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+        dataCw[i] = b;
+      }
+
+      const blocks = [];
+      let offset = 0;
+      for(const g of groups){
+        for(let i = 0; i < g[0]; i++){
+          blocks.push(dataCw.slice(offset, offset + g[1]));
+          offset += g[1];
+        }
+      }
+
+      const ecBlocks = blocks.map(b => rsEncode(b, ecPerBlock));
+
+      const interleaved = [];
+      const maxBlockLen = Math.max(...blocks.map(b => b.length));
+      for(let i = 0; i < maxBlockLen; i++){
+        for(const b of blocks){
+          if(i < b.length) interleaved.push(b[i]);
+        }
+      }
+      for(let i = 0; i < ecPerBlock; i++){
+        for(const ec of ecBlocks) interleaved.push(ec[i]);
+      }
+
+      const size = 4 * version + 17;
+      const modules = [];
+      const isFunc = [];
+      for(let i = 0; i < size; i++){
+        modules.push(new Uint8Array(size));
+        isFunc.push(new Uint8Array(size));
+      }
+
+      function setFunc(r, c, v){
+        modules[r][c] = v ? 1 : 0;
+        isFunc[r][c] = 1;
+      }
+
+      function placeFinder(r0, c0){
+        for(let dr = -1; dr <= 7; dr++){
+          for(let dc = -1; dc <= 7; dc++){
+            const r = r0 + dr, c = c0 + dc;
+            if(r < 0 || r >= size || c < 0 || c >= size) continue;
+            let v = 0;
+            if(dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6){
+              const isBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const isCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              v = (isBorder || isCenter) ? 1 : 0;
+            }
+            setFunc(r, c, v);
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for(let i = 8; i < size - 8; i++){
+        const v = i % 2 === 0 ? 1 : 0;
+        setFunc(6, i, v);
+        setFunc(i, 6, v);
+      }
+
+      const alignPos = ALIGN_POSITIONS[version];
+      for(let i = 0; i < alignPos.length; i++){
+        for(let j = 0; j < alignPos.length; j++){
+          const r0 = alignPos[i], c0 = alignPos[j];
+          if(isFunc[r0] && isFunc[r0][c0]) continue;
+          for(let dr = -2; dr <= 2; dr++){
+            for(let dc = -2; dc <= 2; dc++){
+              const isOuter = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+              const isCenter = dr === 0 && dc === 0;
+              setFunc(r0 + dr, c0 + dc, (isOuter || isCenter) ? 1 : 0);
+            }
+          }
+        }
+      }
+
+      for(let i = 0; i < 15; i++){
+        let r, c;
+        if(i < 6){ r = i; c = 8; }
+        else if(i < 8){ r = i + 1; c = 8; }
+        else { r = size - 15 + i; c = 8; }
+        if(!isFunc[r][c]) setFunc(r, c, 0);
+
+        if(i < 8){ r = 8; c = size - i - 1; }
+        else if(i === 8){ r = 8; c = 7; }
+        else { r = 8; c = 15 - i - 1; }
+        if(!isFunc[r][c]) setFunc(r, c, 0);
+      }
+      setFunc(size - 8, 8, 1);
+
+      if(version >= 7){
+        let d = version << 12;
+        let rem = d;
+        for(let i = 17; i >= 12; i--){
+          if(rem & (1 << i)) rem ^= 0x1F25 << (i - 12);
+        }
+        const versionBits = d | rem;
+        for(let i = 0; i < 18; i++){
+          const bit = (versionBits >> i) & 1;
+          setFunc(Math.floor(i / 3), size - 11 + (i % 3), bit);
+          setFunc(size - 11 + (i % 3), Math.floor(i / 3), bit);
+        }
+      }
+
+      let bitIdx = 0;
+      let upward = true;
+      for(let col = size - 1; col > 0; col -= 2){
+        if(col === 6) col--;
+        for(let i = 0; i < size; i++){
+          const row = upward ? (size - 1 - i) : i;
+          for(let dc = 0; dc < 2; dc++){
+            const c = col - dc;
+            if(isFunc[row][c]) continue;
+            let v = 0;
+            if(bitIdx < interleaved.length * 8){
+              const byteIdx = Math.floor(bitIdx / 8);
+              const bitInByte = 7 - (bitIdx % 8);
+              v = (interleaved[byteIdx] >> bitInByte) & 1;
+              bitIdx++;
+            }
+            modules[row][c] = v;
+          }
+        }
+        upward = !upward;
+      }
+
+      for(let r = 0; r < size; r++){
+        for(let c = 0; c < size; c++){
+          if(!isFunc[r][c]){
+            if((r + c) % 2 === 0) modules[r][c] ^= 1;
+          }
+        }
+      }
+
+      const formatData = (1 << 3) | 0;
+      let fRem = formatData << 10;
+      for(let i = 14; i >= 10; i--){
+        if(fRem & (1 << i)) fRem ^= 0x537 << (i - 10);
+      }
+      const formatBits = ((formatData << 10) | fRem) ^ 0x5412;
+
+      for(let i = 0; i < 15; i++){
+        const bit = (formatBits >> i) & 1;
+        let r, c;
+        if(i < 6){ r = i; c = 8; }
+        else if(i < 8){ r = i + 1; c = 8; }
+        else { r = size - 15 + i; c = 8; }
+        modules[r][c] = bit;
+
+        if(i < 8){ r = 8; c = size - i - 1; }
+        else if(i === 8){ r = 8; c = 7; }
+        else { r = 8; c = 15 - i - 1; }
+        modules[r][c] = bit;
+      }
+
+      return { size: size, modules: modules };
+    }
+
+    return { encode: encode };
+  })();
+
+  /* =========================================================
+     QR canvas rendering + download
+     ========================================================= */
+  function renderQRToCanvas(text, options){
+    options = options || {};
+    const targetSize = options.size || 400;
+    const margin = options.margin != null ? options.margin : 4;
+    const darkColor = options.dark || '#000000';
+    const lightColor = options.light || '#ffffff';
+
+    const qr = QR.encode(text);
+    const totalModules = qr.size + margin * 2;
+    const moduleSize = Math.max(1, Math.floor(targetSize / totalModules));
+    const canvasSize = moduleSize * totalModules;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = canvasSize;
+    canvas.height = canvasSize;
+    canvas.style.width = '100%';
+    canvas.style.height = 'auto';
+    canvas.style.imageRendering = 'pixelated';
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = lightColor;
+    ctx.fillRect(0, 0, canvasSize, canvasSize);
+    ctx.fillStyle = darkColor;
+
+    for(let r = 0; r < qr.size; r++){
+      for(let c = 0; c < qr.size; c++){
+        if(qr.modules[r][c]){
+          ctx.fillRect(
+            (c + margin) * moduleSize,
+            (r + margin) * moduleSize,
+            moduleSize,
+            moduleSize
+          );
+        }
+      }
+    }
+
+    return canvas;
+  }
+
+  let qrCache = { url: null, canvas: null };
+
+  function getQRCanvas(menuUrl){
+    if(qrCache.url === menuUrl && qrCache.canvas) return qrCache.canvas;
+    try {
+      const canvas = renderQRToCanvas(menuUrl, { size: 400, margin: 4 });
+      qrCache = { url: menuUrl, canvas: canvas };
+      return canvas;
+    } catch(e) {
+      return null;
+    }
+  }
+
+  function downloadQRCode(canvas){
+    if(!canvas) return;
+    const name = (state.restaurant.name || 'menu').replace(/[\/\\:*?"<>|]/g, '').trim() || 'menu';
+    const filename = name + '-qr.png';
+    canvas.toBlob(function(blob){
+      if(!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    }, 'image/png');
+  }
+
+  function getMenuUrl(){
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('editor');
+      url.hash = '';
+      return url.toString();
+    } catch(e) {
+      return location.href
+        .replace(/([?&])editor(=([^&]*))?(&|$)/, '$1')
+        .replace(/[?&]$/, '');
+    }
+  }
+
+  /* =========================================================
+     کمک‌کنندهٔ تصویر
+     ========================================================= */
+  function processImageFile(file, opts, cb){
+    opts = opts || {};
+    if(!file || !/^image\//.test(file.type || '')){ cb(null); return; }
+
+    const maxSize = opts.max || 600;
+    const mime = opts.mime || 'image/png';
+    const bg = opts.background || null;
+    const quality = opts.quality;
+
+    const reader = new FileReader();
+    reader.onerror = function(){ cb(null); };
+    reader.onload = function(){
+      const src = reader.result;
+      if(/^data:image\/svg\+xml/i.test(src)){ cb(src); return; }
+
+      const img = new Image();
+      img.onerror = function(){ cb(null); };
+      img.onload = function(){
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if(!w || !h){ cb(src); return; }
+
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+
+        try{
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          if(bg){ ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL(mime, quality));
+        }catch(err){
+          cb(src);
+        }
+      };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function processLogoFile(file, cb){
+    processImageFile(file, { max: 600, mime: 'image/png' }, cb);
+  }
+
+  function processItemImageFile(file, cb){
+    processImageFile(file, { max: 760, mime: 'image/jpeg', quality: .82, background: '#ffffff' }, cb);
+  }
+
+  function processBackgroundFile(file, cb){
+    processImageFile(file, { max: 1600, mime: 'image/webp', quality: .85 }, cb);
+  }
+
+  /* =========================================================
+     کمک‌کننده‌های پوسته
+     ========================================================= */
+  function blankTheme(){
+    return { accent: '#0b0b0b', name: '', font: '', vars: {}, css: '' };
+  }
+
+  function normalizeTheme(t){
+    if(!t || typeof t !== 'object' || Array.isArray(t)){
+      throw new Error('پوسته باید یک شیء JSON باشد.');
+    }
+    const out = blankTheme();
+
+    if(typeof t.name === 'string') out.name = t.name.slice(0, 80);
+    if(typeof t.accent === 'string') out.accent = t.accent;
+    if(typeof t.font === 'string') out.font = t.font;
+
+    if(t.vars && typeof t.vars === 'object' && !Array.isArray(t.vars)){
+      Object.keys(t.vars).forEach(function(rawKey){
+        let key = String(rawKey).trim();
+        if(!key) return;
+        if(key.indexOf('--') !== 0) key = '--' + key.replace(/^-+/, '');
+        if(!/^--[A-Za-z0-9_-]+$/.test(key)) return;
+        out.vars[key] = String(t.vars[rawKey]).replace(/[<>{};]/g, '').trim();
+      });
+    }
+
+    if(typeof t.css === 'string'){
+      out.css = t.css.replace(/<\/style/gi, '<\\/style');
+    }
+
+    return out;
+  }
+
+  function themeCSS(theme){
+    const t = theme || blankTheme();
+    let css = ':root{';
+    css += '--accent:' + (t.accent || '#0b0b0b') + ';';
+    if(t.font) css += '--font:' + t.font + ';';
+
+    const vars = t.vars || {};
+    Object.keys(vars).forEach(function(k){
+      css += k + ':' + vars[k] + ';';
+    });
+    css += '}\n';
+
+    if(t.css) css += t.css + '\n';
+    return css;
+  }
+
+  function bgCSS(bg){
+    bg = bg || {};
+    if(!bg.image) return '';
+
+    const tile = Math.max(120, Math.min(1200, Number(bg.tile) || 480));
+    const ratio = Math.max(0.01, Number(bg.ratio) || 1);
+    const tileH = Math.max(1, Math.round(tile * ratio));
+    let op = Number(bg.opacity);
+    if(isNaN(op)) op = 0.25;
+    op = Math.max(0, Math.min(1, op));
+
+    let css =
+      '.menu-bg{background-image:url("' + bg.image + '");opacity:' + op +
+      ';background-size:' + tile + 'px ' + tileH + 'px;}\n';
+
+    if(bg.anim === 'x'){
+      css += '@keyframes menu-bg-move{from{background-position:0 0}to{background-position:' + tile + 'px 0}}\n' +
+             '.menu-bg{animation:menu-bg-move 60s linear infinite}\n';
+    }else if(bg.anim === 'y'){
+      css += '@keyframes menu-bg-move{from{background-position:0 0}to{background-position:0 ' + tileH + 'px}}\n' +
+             '.menu-bg{animation:menu-bg-move 60s linear infinite}\n';
+    }else if(bg.anim === 'diag'){
+      css += '@keyframes menu-bg-move{from{background-position:0 0}to{background-position:' + tile + 'px ' + tileH + 'px}}\n' +
+             '.menu-bg{animation:menu-bg-move 60s linear infinite}\n';
+    }
+
+    return css;
+  }
+
+  /* =========================================================
+     وضعیت
+     ========================================================= */
+  function normalize(d){
+    const base = clone(DEFAULT_DATA);
+    if(!d || typeof d !== 'object') return base;
+
+    const out = {
+      restaurant: Object.assign(base.restaurant, d.restaurant || {}),
+      theme: Object.assign(blankTheme(), d.theme || {}),
+      background: Object.assign(base.background, d.background || {}),
+      sections: []
+    };
+
+    if(typeof out.restaurant.logo !== 'string') out.restaurant.logo = '';
+    if(typeof out.restaurant.currency !== 'string') out.restaurant.currency = '';
+
+    if(!out.theme.vars || typeof out.theme.vars !== 'object') out.theme.vars = {};
+    if(typeof out.theme.css !== 'string') out.theme.css = '';
+    if(typeof out.theme.font !== 'string') out.theme.font = '';
+    if(typeof out.theme.name !== 'string') out.theme.name = '';
+
+    const bg = out.background;
+    if(typeof bg.image !== 'string') bg.image = '';
+    if(bg.anim !== 'x' && bg.anim !== 'y' && bg.anim !== 'diag') bg.anim = 'none';
+    let op = Number(bg.opacity);
+    if(isNaN(op)) op = 0.25;
+    bg.opacity = Math.max(0, Math.min(1, op));
+    bg.ratio = Math.max(0.01, Number(bg.ratio) || 1);
+    bg.tile = Math.max(120, Math.min(1200, Number(bg.tile) || 480));
+
+    if(Array.isArray(d.sections)){
+      out.sections = d.sections.map(function(s){
+        s = s || {};
+        return {
+          title: s.title || '',
+          items: Array.isArray(s.items) ? s.items.map(function(i){
+            i = i || {};
+            return {
+              name: i.name || '',
+              desc: i.desc || '',
+              price: i.price == null ? '' : String(i.price),
+              image: typeof i.image === 'string' ? i.image : '',
+              available: i.available !== false
+            };
+          }) : []
+        };
+      });
+    }
+    return out;
+  }
+
+  function load(){
+    if(window.EMBEDDED_DATA) return normalize(window.EMBEDDED_DATA);
+    return normalize(DEFAULT_DATA);
+  }
+
+  let state = load();
+
+  function save(){ /* intentionally no-op */ }
+
+  function cartBootScript(){
+    return 'window.__MENU_CURRENCY=' + JSON.stringify(state.restaurant.currency || '') + ';' + MENU_JS;
+  }
+
+  /* =========================================================
+     Favicon
+     ========================================================= */
+  const DEFAULT_FAVICON_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">' +
+      '<title>qr-code</title>' +
+      '<g fill="none" stroke="#0b0b0b" stroke-linecap="round">' +
+        '<rect width="5" height="5" x="5" y="5" stroke-linejoin="round" stroke-width="2" rx="1.5"/>' +
+        '<rect width="5" height="5" x="14" y="5" stroke-linejoin="round" stroke-width="2" rx="1.5"/>' +
+        '<rect width="5" height="5" x="5" y="14" stroke-linejoin="round" stroke-width="2" rx="1.5"/>' +
+        '<path stroke-width="2.6" d="M14.51 14.5h-.01m4.01 0h-.01m-3.99 4h-.01m4.01 0h-.01"/>' +
+      '</g>' +
+    '</svg>';
+  const DEFAULT_FAVICON_URI = 'data:image/svg+xml,' + encodeURIComponent(DEFAULT_FAVICON_SVG);
+
+  function logoMime(logo){
+    const m = /^data:([^;,]+)/.exec(logo || '');
+    return m ? m[1] : 'image/png';
+  }
+
+  function updateFavicon(){
+    const logo = (state && state.restaurant && state.restaurant.logo) || '';
+    const links = Array.prototype.slice.call(
+      document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]')
+    );
+
+    let link = links.shift();
+    if(!link){
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+
+    if(logo){
+      link.setAttribute('type', logoMime(logo));
+      link.setAttribute('href', logo);
+      link.removeAttribute('sizes');
+    }else{
+      link.setAttribute('type', 'image/svg+xml');
+      link.setAttribute('sizes', 'any');
+      link.setAttribute('href', DEFAULT_FAVICON_URI);
+    }
+
+    links.forEach(function(l){ if(l.parentNode) l.parentNode.removeChild(l); });
+  }
+
+  function faviconLinkHTML(){
+    const logo = (state.restaurant && state.restaurant.logo) || '';
+    if(logo){
+      return '<link rel="icon" type="' + esc(logoMime(logo)) + '" href="' + esc(logo) + '">\n';
+    }
+    return '<link rel="icon" type="image/svg+xml" sizes="any" href="' +
+           esc(DEFAULT_FAVICON_URI) + '">\n';
+  }
+
+  /* =========================================================
+     رندرکنندهٔ منو
+     ========================================================= */
+  function renderMenuHTML(data){
+    const r = data.restaurant || {};
+    const cur = r.currency || '';
+    let h = '';
+
+    const secs = (data.sections || []).map(function(sec, i){
+      sec = sec || {};
+      const allItems = (sec.items || []).filter(function(it){
+        return it.name || it.desc || it.price || it.image;
+      });
+      const items = allItems.filter(function(it){
+        return it.available !== false;
+      });
+      return {
+        id: 'sec-' + i,
+        title: sec.title || '',
+        items: items,
+        hadItems: allItems.length > 0
+      };
+    }).filter(function(s){
+      if(s.hadItems) return s.items.length > 0;
+      return !!s.title;
+    });
+
+    const filterMode = secs.length > 1;
+
+    if(data.background && data.background.image){
+      h += '<div class="menu-bg" aria-hidden="true"></div>';
+    }
+
+    h += '<div class="menu' + (filterMode ? ' is-filtered' : '') + '">';
+    h += '<header class="menu-header">';
+
+    if(r.logo){
+      h += '<img class="menu-logo" src="' + esc(r.logo) + '" alt="' +
+           esc((r.name ? r.name + ' ' : '') + 'لوگو') + '">';
+    }
+
+    h += '<div class="menu-head-text">';
+    h += '<h1>' + esc(r.name) + '</h1>';
+    if(r.tagline) h += '<p class="tagline">' + esc(r.tagline) + '</p>';
+    h += '</div>';
+
+    h += '</header>';
+
+    if(filterMode){
+      h += '<nav class="menu-nav" aria-label="بخش‌های منو">';
+      h += '<div class="menu-nav-track">';
+      secs.forEach(function(s, i){
+        const on = i === 0;
+        const label = s.title || ('بخش ' + (i + 1));
+        h += '<button type="button" class="menu-pill' + (on ? ' is-active' : '') + '"' +
+             ' data-target="' + s.id + '"' +
+             (on ? ' aria-current="true"' : '') +
+             '>' + esc(label) + '</button>';
+      });
+      h += '</div>';
+      h += '</nav>';
+    }
+
+    secs.forEach(function(s, i){
+      h += '<section class="menu-section' + (i === 0 ? ' is-active' : '') +
+           '" id="' + s.id + '">';
+
+      if(s.title && !filterMode) h += '<h2>' + esc(s.title) + '</h2>';
+
+      if(s.items.length){
+        h += '<ul class="items">';
+        s.items.forEach(function(it){
+          h += '<li class="item">';
+
+          if(it.image){
+            h += '<img class="item-img" src="' + esc(it.image) + '" alt="' +
+                 esc(it.name || 'غذا') + '" loading="lazy" decoding="async">';
+          }
+
+          h += '<div class="item-main">';
+          h += '<div class="item-head"><span class="item-name">' + esc(it.name) + '</span>';
+          h += '<span class="dots"></span>';
+          if(it.price !== '' && it.price != null){
+            h += '<span class="item-price">' + esc(priceLabel(it.price, cur)) + '</span>';
+          }
+          h += '</div>';
+          if(it.desc) h += '<p class="item-desc">' + esc(it.desc) + '</p>';
+          h += '</div>';
+
+          h += '<button class="add-btn" type="button" data-add="1"' +
+               ' data-name="' + esc(it.name || '') + '"' +
+               ' data-price="' + esc(it.price == null ? '' : it.price) + '"' +
+               ' aria-label="افزودن ' + esc(it.name || 'آیتم') + ' به سبد">+</button>';
+
+          h += '</li>';
+        });
+        h += '</ul>';
+      }
+      h += '</section>';
+    });
+
+    if(r.footer) h += '<footer class="menu-footer">' + esc(r.footer) + '</footer>';
+    h += '</div>';
+    return h;
+  }
+
+  /* =========================================================
+     رابط کاربری ویرایشگر
+     ========================================================= */
+  let editorEl = null;
+  let frameEl = null;
+  let previewPending = false;
+  let logoInput = null;
+  let itemImageInput = null;
+  let pendingImageTarget = null;
+  let bgInput = null;
+  let themeInput = null;
+
+  function field(label, path, value, isTextarea){
+    const v = esc(value || '');
+    const input = isTextarea
+      ? '<textarea data-path="' + path + '" placeholder="' + label + '">' + v + '</textarea>'
+      : '<input type="text" data-path="' + path + '" value="' + v + '" placeholder="' + label + '">';
+    return '<div class="field"><label class="lbl">' + label + '</label>' + input + '</div>';
+  }
+
+  function logoFieldHTML(){
+    const logo = state.restaurant.logo || '';
+    let h = '';
+    h += '<div class="field">';
+    h += '<label class="lbl">لوگو</label>';
+    h += '<div class="logo-row">';
+
+    if(logo){
+      h += '<img class="logo-thumb" src="' + esc(logo) + '" alt="لوگوی فعلی">';
+    }else{
+      h += '<span class="logo-ph" aria-hidden="true">بدون<br>لوگو</span>';
+    }
+
+    h += '<button type="button" class="logo-upload" data-action="upload-logo">' +
+           '<span class="logo-plus" aria-hidden="true">+</span>' +
+           '<span>' + (logo ? 'جایگزینی لوگو' : 'بارگذاری تصویر') + '</span>' +
+         '</button>';
+
+    if(logo){
+      h += '<button type="button" class="logo-clear" data-action="clear-logo" ' +
+           'title="حذف لوگو" aria-label="حذف لوگو">✕</button>';
+    }
+
+    h += '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function appearanceHTML(){
+    const bg = state.background || {};
+    const th = state.theme || blankTheme();
+    const hasTheme = !!(th.name || th.font || th.css || (th.vars && Object.keys(th.vars).length));
+    const fadePct = Math.round((bg.opacity == null ? 0.25 : bg.opacity) * 100);
+
+    let h = '<div class="card">';
+    h += '<div class="card-head"><span class="card-title">ظاهر صفحهٔ منو</span></div>';
+
+    h += '<div class="field">';
+    h += '<label class="lbl">تصویر پس‌زمینه</label>';
+    h += '<div class="logo-row">';
+    if(bg.image){
+      h += '<img class="logo-thumb" src="' + esc(bg.image) + '" alt="تصویر پس‌زمینه">';
+    }else{
+      h += '<span class="logo-ph" aria-hidden="true">بدون<br>تصویر</span>';
+    }
+    h += '<button type="button" class="logo-upload" data-action="upload-bg">' +
+           '<span class="logo-plus" aria-hidden="true">+</span>' +
+           '<span>' + (bg.image ? 'جایگزینی تصویر' : 'بارگذاری تصویر') + '</span>' +
+         '</button>';
+    if(bg.image){
+      h += '<button type="button" class="logo-clear" data-action="clear-bg" ' +
+           'title="حذف تصویر پس‌زمینه" aria-label="حذف تصویر پس‌زمینه">✕</button>';
+    }
+    h += '</div>';
+    h += '</div>';
+
+    h += '<div class="field">';
+    h += '<label class="lbl">محو شدن پس‌زمینه — <span data-bg-val>' + fadePct + '%</span></label>';
+    h += '<input type="range" class="range" min="0" max="100" step="1" data-bg="opacity" value="' + fadePct + '">';
+    h += '</div>';
+
+    h += '<div class="field">';
+    h += '<label class="lbl">حرکت پس‌زمینه</label>';
+    h += '<div class="seg">';
+    [['none','خاموش'],['x','افقی'],['y','عمودی'],['diag','مورب']].forEach(function(o){
+      h += '<button type="button" class="seg-btn' + (bg.anim === o[0] ? ' active' : '') + '"' +
+           ' data-action="bg-anim" data-anim="' + o[0] + '">' + o[1] + '</button>';
+    });
+    h += '</div>';
+    h += '</div>';
+
+    h += '<div class="field">';
+    h += '<label class="lbl">پوسته</label>';
+    h += '<div class="row">';
+    h += '<button type="button" class="btn btn-sm" data-action="upload-theme">بارگذاری پوستهٔ JSON</button>';
+    if(hasTheme){
+      h += '<button type="button" class="btn btn-sm" data-action="clear-theme">حذف</button>';
+    }
+    h += '</div>';
+    if(th.name){
+      h += '<p class="hint">پوستهٔ فعال: <strong>' + esc(th.name) + '</strong></p>';
+    }else{
+      h += '<p class="hint">هیچ پوستهٔ فعالی موجود نیست.</p>';
+    }
+    h += '</div>';
+
+    h += '</div>';
+    return h;
+  }
+
+  function qrCardHTML(){
+    const url = getMenuUrl();
+    let h = '<div class="card qr-card">';
+    h += '<div class="card-head"><span class="card-title">کد QR منو</span></div>';
+    h += '<div class="qr-container" data-qr-container></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function itemHTML(si, ii){
+    const it = state.sections[si].items[ii];
+    const b = 'sections.' + si + '.items.' + ii;
+    const on = it.available !== false;
+
+    let h = '<div class="item-card' + (on ? '' : ' is-unavailable') + '">';
+
+    h += '<div class="row">';
+    h += '<input type="text" data-path="' + b + '.name" value="' + esc(it.name) + '" placeholder="نام آیتم">';
+    h += '<input type="text" class="price-input" data-path="' + b + '.price" value="' + esc(it.price) + '" placeholder="0">';
+    h += '</div>';
+
+    h += '<textarea data-path="' + b + '.desc" placeholder="توضیحات">' + esc(it.desc) + '</textarea>';
+
+    h += '<div class="item-tools">';
+    h += '<button type="button" class="thumb-btn' + (it.image ? ' has-img' : '') + '"' +
+         ' data-action="upload-item-image" data-si="' + si + '" data-ii="' + ii + '"' +
+         ' title="' + (it.image ? 'تغییر عکس' : 'افزودن عکس') + '"' +
+         ' aria-label="' + (it.image ? 'تغییر عکس' : 'افزودن عکس') + '">';
+    if(it.image){
+      h += '<img src="' + esc(it.image) + '" alt="">';
+    }else{
+      h += '<span class="thumb-plus" aria-hidden="true">+</span>';
+    }
+    h += '</button>';
+
+    if(it.image){
+      h += '<button type="button" class="btn btn-icon" data-action="clear-item-image" data-si="' + si + '" data-ii="' + ii + '" title="حذف عکس" aria-label="حذف عکس">✕</button>';
+    }
+
+    h += '<label class="avail-toggle" title="برای پنهان کردن این آیتم از منو، تیک را بردارید">' +
+           '<input type="checkbox" data-path="' + b + '.available"' +
+             (on ? ' checked' : '') + '>' +
+           '<span>' + (on ? 'موجود' : 'مخفی') + '</span>' +
+         '</label>';
+
+    h += '<span class="spacer"></span>';
+    h += '<button type="button" class="btn btn-icon" data-action="move-item" data-si="' + si + '" data-ii="' + ii + '" data-dir="-1" title="انتقال به بالا" aria-label="انتقال آیتم به بالا">↑</button>';
+    h += '<button type="button" class="btn btn-icon" data-action="move-item" data-si="' + si + '" data-ii="' + ii + '" data-dir="1" title="انتقال به پایین" aria-label="انتقال آیتم به پایین">↓</button>';
+    h += '<button type="button" class="btn btn-icon" data-action="del-item" data-si="' + si + '" data-ii="' + ii + '" title="حذف آیتم" aria-label="حذف آیتم">✕</button>';
+    h += '</div>';
+
+    h += '</div>';
+    return h;
+  }
+
+  function editorHTML(){
+    const r = state.restaurant;
+    let h = '';
+
+    h += qrCardHTML();
+
+    h += '<div class="card">';
+    h += '<div class="card-head"><span class="card-title">رستوران</span></div>';
+    h += logoFieldHTML();
+    h += field('نام', 'restaurant.name', r.name);
+    h += field('شعار', 'restaurant.tagline', r.tagline);
+    h += field('واحد پول', 'restaurant.currency', r.currency);
+    h += field('یادداشت پانویس', 'restaurant.footer', r.footer, true);
+    h += '</div>';
+
+    h += appearanceHTML();
+
+    h += '<div class="editor-head"><span class="card-title">بخش‌های منو</span></div>';
+
+    state.sections.forEach(function(sec, si){
+      h += '<div class="card">';
+      h += '<div class="card-head">';
+      h += '<input type="text" data-path="sections.' + si + '.title" value="' + esc(sec.title) + '" placeholder="نام بخش">';
+      h += '<button type="button" class="btn btn-icon" data-action="move-section" data-si="' + si + '" data-dir="-1" title="انتقال به بالا" aria-label="انتقال بخش به بالا">↑</button>';
+      h += '<button type="button" class="btn btn-icon" data-action="move-section" data-si="' + si + '" data-dir="1" title="انتقال به پایین" aria-label="انتقال بخش به پایین">↓</button>';
+      h += '<button type="button" class="btn btn-icon" data-action="del-section" data-si="' + si + '" title="حذف بخش" aria-label="حذف بخش">✕</button>';
+      h += '</div>';
+
+      sec.items.forEach(function(it, ii){
+        h += itemHTML(si, ii);
+      });
+
+      h += '<button type="button" class="btn btn-sm btn-block" data-action="add-item" data-si="' + si + '">+ افزودن آیتم</button>';
+      h += '</div>';
+    });
+
+    h += '<button type="button" class="btn btn-sm btn-block" data-action="add-section">+ افزودن بخش</button>';
+    return h;
+  }
+
+  function renderEditor(){
+    if(!editorEl) return;
+    const y = editorEl.scrollTop;
+    editorEl.innerHTML = editorHTML();
+    editorEl.scrollTop = y;
+
+    const qrContainer = editorEl.querySelector('[data-qr-container]');
+    if(qrContainer){
+      const url = getMenuUrl();
+      const canvas = getQRCanvas(url);
+      if(canvas){
+        qrContainer.appendChild(canvas);
+      }else{
+        qrContainer.innerHTML = '<p class="qr-error">آدرس منو برای تولید کد QR بیش از حد طولانی است.</p>';
+      }
+    }
+  }
+
+  /* =========================================================
+     انتخابگرها
+     ========================================================= */
+  function openLogoPicker(){
+    if(!logoInput){
+      logoInput = document.createElement('input');
+      logoInput.type = 'file';
+      logoInput.accept = 'image/png,image/webp,image/svg+xml,image/gif,image/jpeg,image/*';
+      logoInput.style.position = 'fixed';
+      logoInput.style.left = '-9999px';
+      logoInput.setAttribute('aria-hidden', 'true');
+      logoInput.addEventListener('change', function(){
+        const file = logoInput.files && logoInput.files[0];
+        logoInput.value = '';
+        if(!file) return;
+        processLogoFile(file, function(dataUrl){
+          if(!dataUrl) return;
+          state.restaurant.logo = dataUrl;
+          save();
+          renderEditor();
+          updateFavicon();
+          schedulePreview();
+        });
+      });
+      document.body.appendChild(logoInput);
+    }
+    logoInput.click();
+  }
+
+  function openItemImagePicker(si, ii){
+    if(!state.sections[si] || !state.sections[si].items[ii]) return;
+    pendingImageTarget = { si: si, ii: ii };
+
+    if(!itemImageInput){
+      itemImageInput = document.createElement('input');
+      itemImageInput.type = 'file';
+      itemImageInput.accept = 'image/png,image/webp,image/gif,image/jpeg,image/*';
+      itemImageInput.style.position = 'fixed';
+      itemImageInput.style.left = '-9999px';
+      itemImageInput.setAttribute('aria-hidden', 'true');
+      itemImageInput.addEventListener('change', function(){
+        const file = itemImageInput.files && itemImageInput.files[0];
+        itemImageInput.value = '';
+
+        const target = pendingImageTarget;
+        pendingImageTarget = null;
+        if(!file || !target) return;
+
+        const sec = state.sections[target.si];
+        const item = sec && sec.items[target.ii];
+        if(!item) return;
+
+        processItemImageFile(file, function(dataUrl){
+          if(!dataUrl) return;
+          item.image = dataUrl;
+          save();
+          renderEditor();
+          schedulePreview();
+        });
+      });
+      document.body.appendChild(itemImageInput);
+    }
+    itemImageInput.click();
+  }
+
+  function openBgPicker(){
+    if(!bgInput){
+      bgInput = document.createElement('input');
+      bgInput.type = 'file';
+      bgInput.accept = 'image/png,image/webp,image/gif,image/jpeg,image/*';
+      bgInput.style.position = 'fixed';
+      bgInput.style.left = '-9999px';
+      bgInput.setAttribute('aria-hidden', 'true');
+      bgInput.addEventListener('change', function(){
+        const file = bgInput.files && bgInput.files[0];
+        bgInput.value = '';
+        if(!file) return;
+
+        processBackgroundFile(file, function(dataUrl){
+          if(!dataUrl) return;
+          const img = new Image();
+          img.onload = function(){
+            state.background.image = dataUrl;
+            state.background.ratio = (img.naturalHeight || 1) / (img.naturalWidth || 1);
+            save();
+            renderEditor();
+            schedulePreview();
+          };
+          img.onerror = function(){
+            state.background.image = dataUrl;
+            state.background.ratio = 1;
+            save();
+            renderEditor();
+            schedulePreview();
+          };
+          img.src = dataUrl;
+        });
+      });
+      document.body.appendChild(bgInput);
+    }
+    bgInput.click();
+  }
+
+  function openThemePicker(){
+    if(!themeInput){
+      themeInput = document.createElement('input');
+      themeInput.type = 'file';
+      themeInput.accept = 'application/json,.json';
+      themeInput.style.position = 'fixed';
+      themeInput.style.left = '-9999px';
+      themeInput.setAttribute('aria-hidden', 'true');
+      themeInput.addEventListener('change', function(){
+        const file = themeInput.files && themeInput.files[0];
+        themeInput.value = '';
+        if(!file) return;
+
+        const reader = new FileReader();
+        reader.onerror = function(){
+          alert('خواندن آن فایل ممکن نشد.');
+        };
+        reader.onload = function(){
+          try{
+            const parsed = JSON.parse(String(reader.result));
+            state.theme = normalizeTheme(parsed);
+            save();
+            renderEditor();
+            schedulePreview();
+          }catch(err){
+            alert('بارگذاری پوسته ممکن نشد: ' + (err && err.message ? err.message : 'JSON نامعتبر'));
+          }
+        };
+        reader.readAsText(file);
+      });
+      document.body.appendChild(themeInput);
+    }
+    themeInput.click();
+  }
+
+  /* =========================================================
+     پیش‌نمایش
+     ========================================================= */
+  function schedulePreview(){
+    if(previewPending) return;
+    previewPending = true;
+    requestAnimationFrame(function(){
+      previewPending = false;
+      renderPreview();
+    });
+  }
+
+  function previewStyleText(){
+    return MENU_CSS + '\n' + themeCSS(state.theme) + '\n' + bgCSS(state.background);
+  }
+
+  function renderPreview(){
+    if(!frameEl) return;
+    let doc = frameEl.contentDocument || (frameEl.contentWindow && frameEl.contentWindow.document);
+    if(!doc) return;
+
+    if(!doc.getElementById('menu-style')){
+      doc.open();
+      doc.write(
+        '<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">' +
+        '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<style id="menu-style">' + MENU_CSS + '</style>' +
+        '<script>' + cartBootScript() + '<\/script>' +
+        '</head><body></body></html>'
+      );
+      doc.close();
+      doc = frameEl.contentDocument || (frameEl.contentWindow && frameEl.contentWindow.document);
+    }
+    if(!doc || !doc.body) return;
+
+    const styleEl = doc.getElementById('menu-style');
+    if(styleEl) styleEl.textContent = previewStyleText();
+
+    const y = doc.documentElement.scrollTop || doc.body.scrollTop || 0;
+    doc.body.innerHTML = renderMenuHTML(state);
+    doc.documentElement.scrollTop = y;
+    doc.body.scrollTop = y;
+
+    const win = frameEl.contentWindow;
+    if(win && typeof win.__menuSetCurrency === 'function'){
+      win.__menuSetCurrency(state.restaurant.currency || '');
+    }else if(win && typeof win.__menuCartRefresh === 'function'){
+      win.__menuCartRefresh();
+    }
+    if(win && typeof win.__menuFade === 'function'){
+      win.__menuFade();
+      setTimeout(win.__menuFade, 80);
+    }
+  }
+
+  function setView(view){
+    const ws = document.querySelector('.workspace');
+    if(!ws) return;
+    ws.dataset.view = view;
+
+    document.querySelectorAll('[data-view-btn]').forEach(function(b){
+      const on = b.dataset.viewBtn === view;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    if(view === 'preview') schedulePreview();
+  }
+
+  /* =========================================================
+     GitHub credentials (encrypted with password)
+     ========================================================= */
+  let creds = null;        // decrypted credentials object
+  let credsBlob = '';      // encrypted blob string (JSON)
+  const LS_KEY = 'menuEditor.ghCredsBlob.v1';
+
+  function b64encode(bytes){
+    let s = '';
+    const chunk = 0x8000;
+    for(let i = 0; i < bytes.length; i += chunk){
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(s);
+  }
+  function b64decode(str){
+    const bin = atob(str);
+    const out = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function utf8ToBase64(str){
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunk = 0x8000;
+    for(let i = 0; i < bytes.length; i += chunk){
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function cryptoAvailable(){
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues);
+  }
+
+  async function deriveKey(password, salt, iterations){
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveKey']
+    );
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
+
+  async function encryptCreds(obj, password){
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const iterations = 200000;
+    const key = await deriveKey(password, salt, iterations);
+    const ct = await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv: iv },
+      key,
+      new TextEncoder().encode(JSON.stringify(obj))
+    );
+    return JSON.stringify({
+      v: 1,
+      iter: iterations,
+      salt: b64encode(salt),
+      iv: b64encode(iv),
+      ct: b64encode(new Uint8Array(ct))
+    });
+  }
+
+  async function decryptCreds(blobStr, password){
+    const blob = JSON.parse(blobStr);
+    if(!blob || blob.v !== 1 || !blob.salt || !blob.iv || !blob.ct){
+      throw new Error('ساختار دادهٔ رمزنگاری‌شده نامعتبر است.');
+    }
+    const salt = b64decode(blob.salt);
+    const iv = b64decode(blob.iv);
+    const ct = b64decode(blob.ct);
+    const key = await deriveKey(password, salt, blob.iter || 200000);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  /* =========================================================
+     Modal helpers
+     ========================================================= */
+  function showOverlay(sel, show){
+    const el = document.querySelector(sel);
+    if(el) el.hidden = !show;
+  }
+
+  function setupModalHTML(){
+    return '' +
+      '<div class="modal-overlay" data-setup-overlay hidden>' +
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">' +
+          '<h2 id="setup-title">راه‌اندازی انتشار</h2>' +
+          '<p class="modal-sub">' +
+            'برای انتشار، اطلاعات GitHub خود را وارد کنید. توکن به‌صورت رمزنگاری‌شده با رمز عبور شما در فایل منتشرشده ذخیره می‌شود و بدون رمز قابل خواندن نیست.' +
+          '</p>' +
+          '<form data-setup-form autocomplete="off">' +
+            '<label>توکن GitHub (PAT)' +
+              '<input type="password" name="token" required spellcheck="false" autocomplete="new-password">' +
+            '</label>' +
+            '<label>مالک مخزن (owner)' +
+              '<input type="text" name="owner" required spellcheck="false" autocomplete="off">' +
+            '</label>' +
+            '<label>نام مخزن (repo)' +
+              '<input type="text" name="repo" required spellcheck="false" autocomplete="off">' +
+            '</label>' +
+            '<label>شاخه (branch)' +
+              '<input type="text" name="branch" value="main" required spellcheck="false" autocomplete="off">' +
+            '</label>' +
+            '<label>مسیر فایل (path)' +
+              '<input type="text" name="path" value="index.html" required spellcheck="false" autocomplete="off">' +
+            '</label>' +
+            '<label>رمز عبور (حداقل ۸ کاراکتر)' +
+              '<input type="password" name="password" required minlength="8" autocomplete="new-password">' +
+            '</label>' +
+            '<label>تکرار رمز عبور' +
+              '<input type="password" name="confirm" required minlength="8" autocomplete="new-password">' +
+            '</label>' +
+            '<p class="modal-hint">توکن باید دسترسی <code>repo</code> (یا <code>public_repo</code> برای مخزن عمومی) داشته باشد. رمز عبور را فراموش نکنید — بدون آن نمی‌توانید ویرایشگر را دوباره باز کنید.</p>' +
+            '<div class="modal-error" data-setup-error></div>' +
+            '<div class="modal-actions">' +
+              '<button type="submit">ذخیره و ادامه</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function unlockModalHTML(){
+    return '' +
+      '<div class="modal-overlay" data-unlock-overlay hidden>' +
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="unlock-title">' +
+          '<h2 id="unlock-title">ورود به ویرایشگر</h2>' +
+          '<p class="modal-sub">' +
+            'برای دسترسی به ویرایشگر و انتشار، رمز عبور خود را وارد کنید. همین رمز، اطلاعات GitHub ذخیره‌شده را رمزگشایی می‌کند.' +
+          '</p>' +
+          '<form data-unlock-form autocomplete="off">' +
+            '<label>رمز عبور' +
+              '<input type="password" name="password" required autocomplete="current-password">' +
+            '</label>' +
+            '<div class="modal-error" data-unlock-error></div>' +
+            '<div class="modal-actions">' +
+              '<button type="submit">ورود</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function promptSetup(){
+    return new Promise(function(resolve, reject){
+      const overlay = document.querySelector('[data-setup-overlay]');
+      const form = overlay.querySelector('form');
+      const errorEl = overlay.querySelector('[data-setup-error]');
+      overlay.hidden = false;
+
+      form.onsubmit = async function(e){
+        e.preventDefault();
+        errorEl.textContent = '';
+        const fd = new FormData(form);
+        const token = String(fd.get('token') || '').trim();
+        const owner = String(fd.get('owner') || '').trim();
+        const repo = String(fd.get('repo') || '').trim();
+        const branch = String(fd.get('branch') || '').trim() || 'main';
+        const path = String(fd.get('path') || '').trim() || 'index.html';
+        const password = String(fd.get('password') || '');
+        const confirm = String(fd.get('confirm') || '');
+
+        if(!token || !owner || !repo){
+          errorEl.textContent = 'توکن، مالک و نام مخزن الزامی هستند.';
+          return;
+        }
+        if(password.length < 8){
+          errorEl.textContent = 'رمز عبور باید حداقل ۸ کاراکتر باشد.';
+          return;
+        }
+        if(password !== confirm){
+          errorEl.textContent = 'رمز عبور و تکرار آن یکسان نیستند.';
+          return;
+        }
+
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        const prevLabel = btn.textContent;
+        btn.textContent = 'در حال رمزنگاری…';
+
+        try{
+          const c = { token: token, owner: owner, repo: repo, branch: branch, path: path };
+          const blob = await encryptCreds(c, password);
+          creds = c;
+          credsBlob = blob;
+          try{ localStorage.setItem(LS_KEY, blob); }catch(err){}
+          overlay.hidden = true;
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+          resolve();
+        }catch(err){
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+          errorEl.textContent = 'خطا در رمزنگاری: ' + (err && err.message ? err.message : err);
+        }
+      };
+    });
+  }
+
+  function promptUnlock(){
+    return new Promise(function(resolve, reject){
+      const overlay = document.querySelector('[data-unlock-overlay]');
+      const form = overlay.querySelector('form');
+      const errorEl = overlay.querySelector('[data-unlock-error]');
+      const input = form.querySelector('input[name="password"]');
+      overlay.hidden = false;
+      input.value = '';
+      setTimeout(function(){ try{ input.focus(); }catch(e){} }, 60);
+
+      form.onsubmit = async function(e){
+        e.preventDefault();
+        errorEl.textContent = '';
+        const password = String(new FormData(form).get('password') || '');
+        if(!password){
+          errorEl.textContent = 'رمز عبور را وارد کنید.';
+          return;
+        }
+
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        const prevLabel = btn.textContent;
+        btn.textContent = 'در حال بررسی…';
+
+        try{
+          creds = await decryptCreds(credsBlob, password);
+          overlay.hidden = true;
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+          resolve();
+        }catch(err){
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+          errorEl.textContent = 'رمز عبور نادرست است یا داده خراب شده است.';
+        }
+      };
+    });
+  }
+
+  async function initCredentials(){
+    if(!cryptoAvailable()){
+      const btn = document.querySelector('[data-action="export-publish"]');
+      if(btn){ btn.disabled = true; btn.title = 'Web Crypto در دسترس نیست'; }
+      alert(
+        'مرورگر شما Web Crypto را در دسترس قرار نمی‌دهد. ' +
+        'برای راه‌اندازی اولیه، فایل را از طریق HTTPS یا localhost باز کنید ' +
+        '(مثلاً با اجرای python -m http.server) یا از Firefox استفاده کنید.'
+      );
+      return;
+    }
+
+    // Published HTML: embedded creds
+    if(window.EMBEDDED_CREDS && typeof window.EMBEDDED_CREDS === 'string' && window.EMBEDDED_CREDS.length > 10){
+      credsBlob = window.EMBEDDED_CREDS;
+      await promptUnlock();
+      return;
+    }
+
+    // Previous session on this origin
+    let stored = '';
+    try{ stored = localStorage.getItem(LS_KEY) || ''; }catch(e){}
+    if(stored && stored.length > 10){
+      credsBlob = stored;
+      try{
+        await promptUnlock();
+        return;
+      }catch(e){
+        // fall through to setup
+      }
+    }
+
+    await promptSetup();
+  }
+
+  /* =========================================================
+     GitHub upload
+     ========================================================= */
+  function githubRequest(method, url, token){
+    return new Promise(function(resolve, reject){
+      const xhr = new XMLHttpRequest();
+      xhr.open(method, url);
+      xhr.setRequestHeader('Authorization', 'token ' + token);
+      xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+      xhr.onload = function(){
+        if(xhr.status >= 200 && xhr.status < 300){
+          try{ resolve(JSON.parse(xhr.responseText)); }
+          catch(e){ resolve(xhr.responseText); }
+        }else{
+          let msg = 'GitHub API error: ' + xhr.status;
+          try{
+            const j = JSON.parse(xhr.responseText);
+            if(j && j.message) msg += ' — ' + j.message;
+          }catch(e){}
+          reject(new Error(msg));
+        }
+      };
+      xhr.onerror = function(){ reject(new Error('خطای شبکه')); };
+      xhr.send();
+    });
+  }
+
+  async function uploadToGitHub(c, html, onProgress){
+    const repoPath = c.owner + '/' + c.repo;
+    const filePath = c.path.split('/').map(encodeURIComponent).join('/');
+    const base = 'https://api.github.com/repos/' + repoPath + '/contents/' + filePath;
+
+    let sha = null;
+    try{
+      const existing = await githubRequest('GET', base + '?ref=' + encodeURIComponent(c.branch), c.token);
+      if(existing && existing.sha) sha = existing.sha;
+    }catch(e){
+      if(!/404/.test(e.message)) throw e;
+    }
+
+    onProgress(0.10);
+
+    const body = {
+      message: 'Update menu — ' + new Date().toISOString(),
+      content: utf8ToBase64(html),
+      branch: c.branch
+    };
+    if(sha) body.sha = sha;
+
+    await new Promise(function(resolve, reject){
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', base);
+      xhr.setRequestHeader('Authorization', 'token ' + c.token);
+      xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+      xhr.setRequestHeader('Content-Type', 'application/json');
+
+      xhr.upload.onprogress = function(e){
+        if(e.lengthComputable){
+          const pct = e.loaded / e.total;
+          onProgress(0.10 + pct * 0.85);
+        }
+      };
+
+      xhr.onload = function(){
+        if(xhr.status >= 200 && xhr.status < 300){
+          onProgress(1);
+          try{ resolve(JSON.parse(xhr.responseText)); }
+          catch(e){ resolve(xhr.responseText); }
+        }else{
+          let msg = 'GitHub API error: ' + xhr.status;
+          try{
+            const j = JSON.parse(xhr.responseText);
+            if(j && j.message) msg += ' — ' + j.message;
+          }catch(e){}
+          reject(new Error(msg));
+        }
+      };
+      xhr.onerror = function(){ reject(new Error('خطای شبکه')); };
+      xhr.send(JSON.stringify(body));
+    });
+  }
+
+  /* =========================================================
+     Publish status UI
+     ========================================================= */
+  function setPublishStatus(progress, text, kind){
+    const el = document.querySelector('[data-publish-status]');
+    if(!el) return;
+    const fill = el.querySelector('[data-publish-fill]');
+    const label = el.querySelector('[data-publish-text]');
+    el.hidden = false;
+    el.classList.remove('is-error', 'is-success');
+    if(kind) el.classList.add('is-' + kind);
+    const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
+    if(fill) fill.style.width = pct + '%';
+    if(label) label.textContent = text;
+  }
+
+  function hidePublishStatus(){
+    const el = document.querySelector('[data-publish-status]');
+    if(el) el.hidden = true;
+  }
+
+  /* =========================================================
+     ساخت HTML منتشرشده
+     ========================================================= */
+  function fontLinkHTML(){
+    return '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+           '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+           '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n';
+  }
+
+  function buildPublishHTML(){
+    const cssTag = document.getElementById('appcss');
+    const jsTag = document.getElementById('appjs');
+    const css = cssTag ? cssTag.textContent : '';
+    const js = jsTag ? jsTag.textContent : '';
+    const stamp = Date.now();
+    const data = JSON.stringify(state).replace(/<\//g, '<\\/');
+    const credsJson = JSON.stringify(credsBlob || '').replace(/<\//g, '<\\/');
+    const title = esc(state.restaurant.name || 'منو');
+
+    return '<!DOCTYPE html>\n' +
+'<html lang="fa" dir="rtl">\n' +
+'<head>\n' +
+'<meta charset="utf-8">\n' +
+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' +
+'<title>' + title + '</title>\n' +
+fontLinkHTML() +
+faviconLinkHTML() +
+'<style id="appcss" media="not all">' + css + '</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'<div id="app"></div>\n' +
+'<script>window.EMBEDDED_DATA=' + data + ';' +
+'window.EMBEDDED_CREDS=' + credsJson + ';' +
+'window.EMBEDDED_STAMP=' + stamp + ';<\/script>\n' +
+'<script id="appjs">' + js + '<\/script>\n' +
+'</body>\n' +
+'</html>';
+  }
+
+  /* =========================================================
+     Publish action
+     ========================================================= */
+  async function exportPublish(){
+    if(!creds){
+      alert('ابتدا اطلاعات GitHub را وارد کنید (صفحه را دوباره بارگذاری کنید).');
+      return;
+    }
+    if(!cryptoAvailable()){
+      alert('Web Crypto در دسترس نیست. فایل را از طریق HTTPS یا localhost باز کنید.');
+      return;
+    }
+
+    const btn = document.querySelector('[data-action="export-publish"]');
+    if(btn) btn.disabled = true;
+
+    try{
+      setPublishStatus(0, 'آماده‌سازی…');
+      const html = buildPublishHTML();
+
+      await uploadToGitHub(creds, html, function(pct){
+        if(pct >= 1){
+          setPublishStatus(1, '✓ منتشر شد', 'success');
+        }else if(pct < 0.10){
+          setPublishStatus(pct, 'در حال دریافت اطلاعات…');
+        }else{
+          setPublishStatus(pct, 'در حال آپلود… ' + Math.round(pct * 100) + '%');
+        }
+      });
+
+      setTimeout(function(){
+        const el = document.querySelector('[data-publish-status]');
+        if(el && el.classList.contains('is-success')) hidePublishStatus();
+      }, 4000);
+    }catch(err){
+      setPublishStatus(0, '✗ ' + (err && err.message ? err.message : 'خطا'), 'error');
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  /* =========================================================
+     رویدادها
+     ========================================================= */
+  function onInput(e){
+    const t = e.target;
+    if(!t) return;
+
+    if(t.dataset && t.dataset.bg === 'opacity'){
+      let v = parseInt(t.value, 10);
+      if(isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(100, v));
+      state.background.opacity = v / 100;
+      const lbl = editorEl ? editorEl.querySelector('[data-bg-val]') : null;
+      if(lbl) lbl.textContent = v + '%';
+      save();
+      schedulePreview();
+      return;
+    }
+
+    if(!t.dataset || !t.dataset.path) return;
+    const val = (t.type === 'checkbox') ? t.checked : t.value;
+    setByPath(state, t.dataset.path, val);
+    save();
+
+    if(t.type === 'checkbox'){
+      const card = t.closest('.item-card');
+      if(card){
+        card.classList.toggle('is-unavailable', !t.checked);
+        const lbl = t.nextElementSibling;
+        if(lbl) lbl.textContent = t.checked ? 'موجود' : 'مخفی';
+      }
+    }
+
+    schedulePreview();
+  }
+
+  function onClick(e){
+    const qrTarget = e.target.closest('.qr-container');
+    if(qrTarget){
+      const canvas = qrTarget.querySelector('canvas');
+      if(canvas) downloadQRCode(canvas);
+      return;
+    }
+
+    const viewBtn = e.target.closest('[data-view-btn]');
+    if(viewBtn){ setView(viewBtn.dataset.viewBtn); return; }
+
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+
+    const action = btn.dataset.action;
+    const si = btn.dataset.si !== undefined ? parseInt(btn.dataset.si, 10) : -1;
+    const ii = btn.dataset.ii !== undefined ? parseInt(btn.dataset.ii, 10) : -1;
+    const dir = parseInt(btn.dataset.dir || '0', 10);
+
+    if(action === 'export-publish'){
+      exportPublish().catch(function(err){ console.error(err); });
+      return;
+    }
+
+    if(action === 'upload-logo'){ openLogoPicker(); return; }
+    if(action === 'clear-logo'){
+      state.restaurant.logo = '';
+      save();
+      renderEditor();
+      updateFavicon();
+      schedulePreview();
+      return;
+    }
+
+    if(action === 'upload-bg'){ openBgPicker(); return; }
+    if(action === 'clear-bg'){
+      state.background.image = '';
+      save();
+      renderEditor();
+      schedulePreview();
+      return;
+    }
+    if(action === 'bg-anim'){
+      const a = btn.dataset.anim;
+      state.background.anim = (a === 'x' || a === 'y' || a === 'diag') ? a : 'none';
+      save();
+      renderEditor();
+      schedulePreview();
+      return;
+    }
+
+    if(action === 'upload-theme'){ openThemePicker(); return; }
+    if(action === 'clear-theme'){
+      state.theme = blankTheme();
+      save();
+      renderEditor();
+      schedulePreview();
+      return;
+    }
+
+    if(action === 'upload-item-image'){ openItemImagePicker(si, ii); return; }
+    if(action === 'clear-item-image'){
+      if(state.sections[si] && state.sections[si].items[ii]){
+        state.sections[si].items[ii].image = '';
+        save();
+        renderEditor();
+        schedulePreview();
+      }
+      return;
+    }
+
+    if(action === 'add-section'){
+      state.sections.push({ title: 'بخش جدید', items: [] });
+    }
+    else if(action === 'del-section'){
+      if(!state.sections[si]) return;
+      state.sections.splice(si, 1);
+    }
+    else if(action === 'move-section'){
+      moveInArray(state.sections, si, dir);
+    }
+    else if(action === 'add-item'){
+      if(!state.sections[si]) return;
+      state.sections[si].items.push({ name: 'آیتم جدید', desc: '', price: '', image: '', available: true });
+    }
+    else if(action === 'del-item'){
+      if(!state.sections[si] || !state.sections[si].items[ii]) return;
+      state.sections[si].items.splice(ii, 1);
+    }
+    else if(action === 'move-item'){
+      if(!state.sections[si]) return;
+      moveInArray(state.sections[si].items, ii, dir);
+    }
+    else { return; }
+
+    save();
+    renderEditor();
+    schedulePreview();
+  }
+
+  /* =========================================================
+     راه‌اندازی
+     ========================================================= */
+  function buildBackground(){
+    if(document.querySelector('.bg')) return;
+    const bg = document.createElement('div');
+    bg.className = 'bg';
+    bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML =
+      '<span class="orb orb-1"></span>' +
+      '<span class="orb orb-2"></span>' +
+      '<span class="orb orb-3"></span>' +
+      '<span class="orb orb-4"></span>' +
+      '<div class="grid"></div>' +
+      '<div class="noise"></div>';
+    document.body.insertBefore(bg, document.body.firstChild);
+  }
+
+  function initStatic(){
+    document.title = state.restaurant.name || 'منو';
+
+    const style = document.createElement('style');
+    style.id = 'menu-style';
+    style.textContent = previewStyleText();
+    document.head.appendChild(style);
+
+    document.body.innerHTML = renderMenuHTML(state);
+
+    updateFavicon();
+
+    const script = document.createElement('script');
+    script.textContent = cartBootScript();
+    document.body.appendChild(script);
+  }
+
+  function initEditor(){
+    document.title = 'ویرایشگر منو';
+
+    const cssTag = document.getElementById('appcss');
+    if(cssTag) cssTag.media = 'all';
+
+    buildBackground();
+
+    const root = document.getElementById('app');
+    root.innerHTML =
+      '<div class="topbar">' +
+        '<div class="brand"><span class="word">ویرایشگر منو</span></div>' +
+        '<div class="publish-wrap">' +
+          '<div class="publish-status" data-publish-status hidden>' +
+            '<div class="publish-status-bar"><div class="publish-status-fill" data-publish-fill></div></div>' +
+            '<span class="publish-status-text" data-publish-text></span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-action="export-publish" ' +
+            'title="فایل HTML را به‌صورت index.html در مخزن GitHub آپلود می‌کند.">' +
+            'انتشار</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="workspace" data-view="edit">' +
+        '<div class="mobile-tabs" role="tablist" aria-label="نمای ویرایشگر">' +
+          '<button type="button" role="tab" class="active" aria-selected="true" data-view-btn="edit">ویرایش منو</button>' +
+          '<button type="button" role="tab" aria-selected="false" data-view-btn="preview">پیش‌نمایش</button>' +
+        '</div>' +
+        '<div class="pane-editor" id="editor"></div>' +
+        '<div class="pane-preview"><div class="preview-shell">' +
+          '<div class="preview-bar">' +
+            '<span class="lights"><i></i><i></i><i></i></span>' +
+            '<span class="live">زنده</span>' +
+          '</div>' +
+          '<iframe id="preview" title="پیش‌نمایش منو"></iframe>' +
+        '</div></div>' +
+      '</div>' +
+      setupModalHTML() +
+      unlockModalHTML();
+
+    editorEl = document.getElementById('editor');
+    frameEl = document.getElementById('preview');
+
+    root.addEventListener('click', onClick);
+    root.addEventListener('input', onInput);
+
+    updateFavicon();
+    renderEditor();
+    renderPreview();
+
+    initCredentials().catch(function(err){
+      console.error('credential init failed:', err);
+      alert('راه‌اندازی اطلاعات GitHub ناموفق بود: ' + (err && err.message ? err.message : err));
+    });
+  }
+
+  function init(){
+    const isEditor = new URLSearchParams(location.search).has('editor');
+    if(isEditor){
+      initEditor();
+    }else{
+      initStatic();
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
